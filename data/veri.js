@@ -10,10 +10,10 @@ window.WW_VERI = {
  },
  "puan": {
   "kill": 10,
-  "kill_m": 3,
+  "kill_m": 2,
   "revive": 20,
   "olum": -30,
-  "olum_m": -40,
+  "olum_m": -10,
   "tk": -15,
   "saat": 0.1,
   "sl": 0.05
