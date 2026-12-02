@@ -135,6 +135,10 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; outline: none
 .kaynak-link { font-family: var(--etiket); font-size: 14px; color: var(--altin-acik); }
 table.duz tbody tr { cursor: default; }
 table.duz td, table.duz th { padding: 7px 10px; }
+/* oyuncu sayfası Son maçları: gizli satırlar, boşluk işareti (⋯) ve Daha fazla göster */
+table.duz tr.gizli { display: none; }
+table.duz tr.mac-bosluk td { padding: 0 10px; text-align: center; color: var(--soluk); letter-spacing: 4px; line-height: 18px; border-top: 1px dashed var(--kahve-4); }
+.mac-daha { display: block; margin: 12px auto 0; }
 
 /* ---------- istatistik kutuları ---------- */
 .kutu {

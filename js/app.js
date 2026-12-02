@@ -124,6 +124,7 @@
 
   /* Son maçlar: üyelerin profillerindeki son maçlar, aynı maçta olanlar tek satırda toplanır. */
   const zaman = (m) => m.t + (m.s ? " " + m.s : "");
+  const MAC_ILK = 12, MAC_ADIM = 25; // oyuncu sayfasındaki Son maçları: ilk görünen ve her "Daha fazla göster"de açılan
   const GRUPLAR = (() => {
     const g = new Map();
     for (const k of KAYNAKLAR) {
@@ -771,8 +772,18 @@
     if (!oy) { location.hash = "#oyuncular"; return; }
     const o = tum("hepsi").find((x) => x.id === id);
     const parca = Object.fromEntries(KAYNAKLAR.map((k) => [k, tum(k).find((x) => x.id === id)]));
+    /* Son maçları: maç arşivindeki bütün maçlar (gece HARP okumaları ve ölçümler birikir; Furkan 2026-12-03).
+       Önce MAC_ILK kadarı görünür, "Daha fazla göster" her basışta MAC_ADIM kadar açar. Arşivde "bosluk" işaretli maçtan
+       sonra (daha eski maçla arasında) kayıt eksik olabilir: altına yazısız ince bir "⋯" satırı, açıklaması ipucunda. */
     const maclar = KAYNAKLAR.flatMap((k) => (((V.son_maclar || {})[k] || {})[id] || []).map((m, i) => ({ ...m, kay: k, i })))
-      .sort((a, b) => zaman(b).localeCompare(zaman(a)) || a.i - b.i).slice(0, 12);
+      .sort((a, b) => zaman(b).localeCompare(zaman(a)) || a.i - b.i);
+    const macSatiri = (m, n) => {
+      const gizli = n >= MAC_ILK ? ' class="gizli"' : "";
+      const satir = `<tr data-n="${n}"${gizli}><td class="sol">${tarihYaz(m.t)}</td><td class="sol">${cip(m.kay)}${kac(m.h)}${m.m ? ` · ${kac(m.m)}` : ""}</td><td>${say(m.k)}</td><td>${say(m.o)}</td><td>${sonucKutu(m.r)}</td></tr>`;
+      return m.bosluk && n < maclar.length - 1
+        ? satir + `<tr data-n="${n}"${gizli ? ' class="gizli mac-bosluk"' : ' class="mac-bosluk"'}><td colspan="5" role="img" aria-label="${kac(t("d_bosluk"))}" data-ipucu="${ipu(t("d_bosluk"))}">⋯</td></tr>`
+        : satir;
+    };
     const linkler = KAYNAKLAR.filter((k) => oy[k]).map((k) =>
       `<a class="kaynak-link" href="${kac(V.kaynaklar[k].profil.replace("{id}", encodeURIComponent(oy[k])))}" target="_blank" rel="noopener">${t("d_profil", { k: kac(kaynakAdi(k)) })}</a>`).join("");
     const mb = (x) => `${say(x / o.mac, 1)} / ${t("u_mac")}`;
@@ -835,10 +846,21 @@
           </div>
         <div class="panel"><h3 class="panel-baslik">${t("d_son")}</h3><div class="tablo-sar"><table class="duz" style="min-width:420px"><thead><tr>
           <th class="sol">${t("s_tarih")}</th><th class="sol">${t("s_harita")}</th><th>${t("s_kill")}</th><th>${t("s_olum")}</th><th>${t("s_sonuc")}</th></tr></thead>
-          <tbody>${maclar.map((m) => `<tr><td class="sol">${tarihYaz(m.t)}</td><td class="sol">${cip(m.kay)}${kac(m.h)}${m.m ? ` · ${kac(m.m)}` : ""}</td><td>${say(m.k)}</td><td>${say(m.o)}</td><td>${sonucKutu(m.r)}</td></tr>`).join("") || `<tr><td colspan="5" class="bos">–</td></tr>`}</tbody></table></div>
+          <tbody>${maclar.map(macSatiri).join("") || `<tr><td colspan="5" class="bos">–</td></tr>`}</tbody></table></div>
+          ${maclar.length > MAC_ILK ? `<button type="button" class="dugme ikincil mac-daha">${t("d_daha", { n: say(maclar.length - MAC_ILK) })}</button>` : ""}
           </div>
       </section>` : ""}`;
     icerik.querySelector(".kart-indir").addEventListener("click", (e) => mvpKartIndir(o, e.currentTarget));
+    const daha = icerik.querySelector(".mac-daha");
+    if (daha) {
+      let acik = MAC_ILK;
+      daha.addEventListener("click", () => {
+        acik += MAC_ADIM;
+        icerik.querySelectorAll("tr.gizli[data-n]").forEach((tr) => { if (+tr.dataset.n < acik) tr.classList.remove("gizli"); });
+        const kalan = maclar.length - acik;
+        if (kalan > 0) daha.textContent = t("d_daha", { n: say(kalan) }); else daha.remove();
+      });
+    }
     ipucuBagla(icerik);
   }
 

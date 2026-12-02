@@ -2758,6 +2758,26 @@ window.WW_VERI = {
      "r": "G",
      "k": 11,
      "o": 0
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Gorodok",
+     "m": "RAAS",
+     "taraf": "USMC",
+     "r": "G",
+     "k": 0,
+     "o": 0
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Al Basrah",
+     "m": "RAAS",
+     "taraf": "USA",
+     "r": "G",
+     "k": 9,
+     "o": 1
     }
    ],
    "kreuzz": [
@@ -3982,6 +4002,76 @@ window.WW_VERI = {
      "r": "M",
      "k": 1,
      "o": 2
+    },
+    {
+     "t": "2026-11-30",
+     "s": null,
+     "h": "Gorodok",
+     "m": "RAAS",
+     "taraf": "ADF",
+     "r": "M",
+     "k": 3,
+     "o": 3
+    },
+    {
+     "t": "2026-11-30",
+     "s": null,
+     "h": "Mutaha",
+     "m": "AAS",
+     "taraf": "CAF",
+     "r": "M",
+     "k": 3,
+     "o": 2
+    },
+    {
+     "t": "2026-11-30",
+     "s": null,
+     "h": "Black Coast",
+     "m": "RAAS",
+     "taraf": "AFU",
+     "r": "G",
+     "k": 5,
+     "o": 2
+    },
+    {
+     "t": "2026-11-30",
+     "s": null,
+     "h": "Kohat",
+     "m": "RAAS",
+     "taraf": null,
+     "r": null,
+     "k": 6,
+     "o": 5
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Yehorivka",
+     "m": "RAAS",
+     "taraf": "USA",
+     "r": "M",
+     "k": 3,
+     "o": 4
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Fallujah",
+     "m": "RAAS",
+     "taraf": "BAF",
+     "r": "G",
+     "k": 1,
+     "o": 3
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Gorodok",
+     "m": "RAAS",
+     "taraf": "RGF",
+     "r": "G",
+     "k": 0,
+     "o": 1
     }
    ],
    "bbm": [
@@ -4084,6 +4174,46 @@ window.WW_VERI = {
      "r": null,
      "k": 5,
      "o": 1
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Fallujah",
+     "m": "RAAS",
+     "taraf": "BAF",
+     "r": "G",
+     "k": 8,
+     "o": 3
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Gorodok",
+     "m": "RAAS",
+     "taraf": "RGF",
+     "r": "G",
+     "k": 1,
+     "o": 0
+    },
+    {
+     "t": "2026-11-29",
+     "s": null,
+     "h": "Mutaha",
+     "m": "RAAS",
+     "taraf": null,
+     "r": null,
+     "k": 0,
+     "o": 0
+    },
+    {
+     "t": "2026-11-26",
+     "s": null,
+     "h": "Goose Bay",
+     "m": "RAAS",
+     "taraf": "USA",
+     "r": "G",
+     "k": 4,
+     "o": 3
     }
    ]
   },
@@ -7947,6 +8077,28 @@ window.WW_VERI = {
      "k": 8,
      "o": 4,
      "rol": "CMD SL"
+    },
+    {
+     "t": "2026-11-13",
+     "s": "19:52",
+     "h": "Gorodok",
+     "m": "RAAS",
+     "taraf": null,
+     "r": "G",
+     "k": 8,
+     "o": 3,
+     "rol": "Rifleman"
+    },
+    {
+     "t": "2026-11-13",
+     "s": "19:04",
+     "h": "Anvil",
+     "m": "RAAS",
+     "taraf": null,
+     "r": "G",
+     "k": 5,
+     "o": 3,
+     "rol": "Rifleman"
     }
    ],
    "lore": [
