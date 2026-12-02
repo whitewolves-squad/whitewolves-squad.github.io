@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WHITEWOLVES · Squad Klanı</title>
+<meta name="description" content="WhiteWolves Squad klanı: maç istatistikleri, MVP sıralaması, oyuncu kartları ve klan arşivi.">
+<link rel="icon" type="image/png" href="img/amblem-favicon.png">
+<link rel="apple-touch-icon" href="img/amblem-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css?v=32237f967b">
+</head>
+<body>
+<header class="ust">
+  <div class="ust-ic">
+    <a class="marka" href="#ana" aria-label="WhiteWolves ana sayfa" data-i18n-aria="aria_marka">
+      <img src="img/amblem.webp" alt="" width="64" height="64">
+      <span class="marka-yazi"><b>WHITEWOLVES</b></span>
+    </a>
+    <div class="dil" role="group" aria-label="Dil" data-i18n-aria="aria_dil">
+      <button type="button" data-dil="tr">TR</button>
+      <button type="button" data-dil="en">EN</button>
+    </div>
+  </div>
+  <nav class="menu" aria-label="Bölümler" data-i18n-aria="aria_menu">
+    <a href="#ana" data-sayfa="ana" data-i18n="m_ana">Ana Sayfa</a>
+    <a href="#siralama" data-sayfa="siralama" data-i18n="m_siralama">Sıralama</a>
+    <a href="#oyuncular" data-sayfa="oyuncular" data-i18n="m_oyuncular">Oyuncular</a>
+    <a href="#kafa" data-sayfa="kafa" data-i18n="m_kafa">Kafa Kafaya</a>
+    <a href="#madalyalar" data-sayfa="madalyalar" data-i18n="m_madalyalar">Madalyalar</a>
+    <a href="#arsiv" data-sayfa="arsiv" data-i18n="m_arsiv">Arşiv</a>
+  </nav>
+</header>
+
+<div id="ornek-uyari" class="ornek-uyari" hidden></div>
+
+<main id="icerik" tabindex="-1"></main>
+
+<footer class="alt">
+  <img src="img/amblem.webp" alt="" width="56" height="56">
+  <p><b>WHITEWOLVES</b> · Squad TR</p>
+  <p class="alt-not" id="alt-not"></p>
+</footer>
+
+<div id="ipucu" class="ipucu" role="tooltip" hidden></div>
+
+<script src="data/veri.js?v=48fc4fccac"></script>
+<script src="js/i18n.js?v=943ea712f6"></script>
+<script src="js/app.js?v=e086b9a260"></script>
+</body>
+</html>
