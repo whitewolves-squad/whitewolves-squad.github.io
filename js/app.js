@@ -347,8 +347,8 @@
   }
 
   /* ---------- parçalar ---------- */
-  const kutu = (etk, deger, ek = "") =>
-    `<div class="kutu"><span class="etk">${etk}</span><span class="deger">${deger}</span>${ek ? `<span class="ek">${ek}</span>` : ""}</div>`;
+  const kutu = (etk, deger, ek = "", sinif = "") =>
+    `<div class="kutu${sinif ? " " + sinif : ""}"><span class="etk">${etk}</span><span class="deger">${deger}</span>${ek ? `<span class="ek">${ek}</span>` : ""}</div>`;
   const cip = (k) => `<span class="rozet-k ${k}" title="${kac(kaynakAdi(k))}">${k === "harp" ? "HARP" : "ANA"}</span>`;
   const sonucKutu = (r, karisik = false) => {
     const s = r === "G" ? "g" : r === "M" ? "m" : "b";
@@ -759,11 +759,14 @@
     const linkler = KAYNAKLAR.filter((k) => oy[k]).map((k) =>
       `<a class="kaynak-link" href="${kac(V.kaynaklar[k].profil.replace("{id}", encodeURIComponent(oy[k])))}" target="_blank" rel="noopener">${t("d_profil", { k: kac(kaynakAdi(k)) })}</a>`).join("");
     const mb = (x) => `${say(x / o.mac, 1)} / ${t("u_mac")}`;
+    // alan hiçbir kaynakta bilinmiyorsa "maç başına" satırı da yazılmaz
+    const mbB = (alan) => (hepsiBilinmez(o, [alan]) ? "" : mb(o[alan]));
     // [etiket, gerekli alanlar, biçim]: alan bilinmiyorsa "–"
     const satirlar = [
       ["s_mac", ["mac"], (r) => say(r.mac)], ["s_sure", ["dakika"], (r) => `${say(r.saat)} ${t("u_saat")}`],
       ["s_kill", ["kill"], (r) => say(r.kill)], ["s_kill_p", ["kill_p"], (r) => say(r.kill_p)], ["s_kill_m", ["kill_m"], (r) => say(r.kill_m)],
-      ["s_olum", ["olum"], (r) => say(r.olum)], ["s_kd", ["kill", "olum"], (r) => say(r.kd, 2)], ["s_kd_m", ["kill_m", "olum_m"], (r) => say(r.kd_m, 2)],
+      ["s_olum", ["olum"], (r) => say(r.olum)], ["s_olum_p", ["olum_p"], (r) => say(r.olum_p)], ["s_olum_m", ["olum_m"], (r) => say(r.olum_m)],
+      ["s_kd", ["kill", "olum"], (r) => say(r.kd, 2)], ["s_kd_p", ["kill_p", "olum_p"], (r) => say(r.kd_p, 2)], ["s_kd_m", ["kill_m", "olum_m"], (r) => say(r.kd_m, 2)],
       ["s_yaralama", ["yaralama"], (r) => say(r.yaralama)], ["s_revive", ["revive"], (r) => say(r.revive)], ["l_arac", ["arac"], (r) => say(r.arac)],
       ["s_sl_mac", ["sl_mac"], (r) => say(r.sl_mac)],
       ["s_sl_orani", ["sl_mac"], (r) => (r.slo_payda ? yuzde(r.sl_orani * 100) : "–")],
@@ -790,14 +793,16 @@
             ${kutu(t("s_mac"), say(o.mac), KAYNAKLAR.filter((k) => parca[k].aktif).map((k) => `${kac(kaynakAdi(k))} ${say(parca[k].mac)}`).join(" · "))}
             ${kutu(t("s_sure"), say(o.saat), t("saat"))}
             ${kutu(t("s_galibiyet"), yuzde(o.oran * 100), parca.harp.aktif ? "" : `${say(o.galibiyet)} / ${say(o.mac)}`)}
-            ${kutu(t("s_kill_p"), isaretli(o, ["kill_p"], say(o.kill_p)), mb(o.kill_p))}
-            ${kutu(t("s_kd"), say(o.kd, 2), `${say(o.kill)} / ${say(o.olum)}`)}
-            ${kutu(t("s_kill_m"), isaretli(o, ["kill_m"], say(o.kill_m)), mb(o.kill_m))}
-            ${kutu(t("s_kd_m"), isaretli(o, ["kill_m", "olum_m"], say(o.kd_m, 2)), `${say(o.kill_m)} / ${say(o.olum_m)}`)}
+            ${kutu(t("s_kill_p"), isaretli(o, ["kill_p"], say(o.kill_p)), mbB("kill_p"))}
+            ${kutu(t("s_olum_p"), isaretli(o, ["olum_p"], say(o.olum_p)), mbB("olum_p"))}
+            ${kutu(t("s_kd_p"), isaretli(o, ["kill_p", "olum_p"], say(o.kd_p, 2)), isaretli(o, ["kill_p", "olum_p"], `${say(o.kill_p)} / ${say(o.olum_p)}`).replace(/^–$/, ""))}
             ${kutu(t("s_revive"), say(o.revive), mb(o.revive))}
+            ${kutu(t("s_kill_m"), isaretli(o, ["kill_m"], say(o.kill_m)), mbB("kill_m"))}
+            ${kutu(t("s_olum_m"), isaretli(o, ["olum_m"], say(o.olum_m)), mbB("olum_m"))}
+            ${kutu(t("s_kd_m"), isaretli(o, ["kill_m", "olum_m"], say(o.kd_m, 2)), isaretli(o, ["kill_m", "olum_m"], `${say(o.kill_m)} / ${say(o.olum_m)}`).replace(/^–$/, ""))}
             ${kutu(t("s_sl_orani"), o.slo_payda ? yuzde(o.sl_orani * 100) : "–", o.slo_payda ? t("u_sl_orani", { a: say(o.slo_pay), b: say(o.slo_payda) }) : "")}
-            ${kutu(t("s_yaralama"), isaretli(o, ["yaralama"], say(o.yaralama)), mb(o.yaralama))}
-            ${kutu(t("s_tk"), say(o.tk))}
+            ${kutu(t("s_yaralama"), isaretli(o, ["yaralama"], say(o.yaralama)), mbB("yaralama"), "genis")}
+            ${kutu(t("s_tk"), isaretli(o, ["tk"], say(o.tk)), mbB("tk"), "genis")}
           </div>
           <p class="kapsam" style="margin:0">${t("d_not", { k: KAYNAKLAR.filter((k) => parca[k].aktif).map((k) => kac(kaynakAdi(k))).join(" + "), t: tarihYaz(SON.tarih) })}</p>`
           : `<div class="panel"><p class="bos">${t("yok")}</p></div>`}
