@@ -237,7 +237,7 @@
       md, sartli: sartli.length,
       kazanan: aday.filter((o) => o[md.alan] === en),
       // her kategoride ilk üç sıra ödül alır; eşikli kategoride (esik) sayı sınırı yok, eşiğe ulaşan herkes alır
-      // (En çok TK: maç başına 0,20 TK ve üzeri olan herkes Geri Dönen Kurşun alır, Furkan 2026-12-02); tek: true yalnız görselin tek sürümlü olduğunu söyler
+      // (En çok TK: maç başına 0,20 TK ve üzeri olan herkes Bumerang Kurşun alır, Furkan 2026-12-02); tek: true yalnız görselin tek sürümlü olduğunu söyler
       ilkUc: aday.filter((o) => md.esik != null || sira(o) <= 3).map((o) => ({ o, sira: sira(o) })),
     };
   }

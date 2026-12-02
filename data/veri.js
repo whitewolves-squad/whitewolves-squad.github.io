@@ -112,7 +112,7 @@ window.WW_VERI = {
    "tr": "En çok TK",
    "en": "Most teamkills",
    "gorsel": "geri-donen-kursun",
-   "odul_tr": "Geri Dönen Kurşun",
+   "odul_tr": "Bumerang Kurşun",
    "odul_en": "Boomerang Bullet"
   },
   {
