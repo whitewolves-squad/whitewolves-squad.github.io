@@ -390,11 +390,14 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
 .arsiv-sec a.secili { background: var(--altin); color: var(--kahve-0); border-color: var(--altin-koyu); }
 .madalya-sira { display: flex; flex-wrap: wrap; gap: 8px; }
 .madalya-kucuk { display: inline-block; }
-/* oyuncu sayfası: Ödülleri paneli, sağda sıralama rozeti (ödüllerle karışmasın diye çizgiyle ayrılır) */
+/* oyuncu sayfası: Ödülleri paneli, sağda dönem dönem sıralama rozetleri (ödüllerle karışmasın diye çizgiyle ayrılır);
+   en yeni rozet önde ve büyük, eskiler yanında küçük */
 .odul-panel { display: flex; align-items: center; gap: 18px; }
 .odul-sol { flex: 1 1 auto; min-width: 0; align-self: flex-start; }
-.sira-rozet { flex: 0 0 auto; display: flex; align-items: center; padding-left: 18px; border-left: 2px solid var(--kahve-4); }
-.sira-rozet img { display: block; width: 96px; height: auto; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .45)); }
+.sira-rozet { flex: 0 0 auto; max-width: 50%; display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; padding-left: 18px; border-left: 2px solid var(--kahve-4); }
+.rozet-tek { display: block; }
+.sira-rozet img { display: block; width: 64px; height: auto; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .45)); }
+.sira-rozet .rozet-tek:first-child img { width: 96px; }
 .dolap td .madalya-sira { gap: 4px; }
 .sezon-serit { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
 .sezon-serit > div { flex: 1 1 260px; display: flex; flex-direction: column; font-family: var(--etiket); }
@@ -437,9 +440,11 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
   .kk-satir .olcu { font-size: 11px; }
   .kk-satir .sayi { font-size: 15px; }
   .yildiz-izgara, .odul-izgara { grid-template-columns: 1fr; }
-  .odul-panel { gap: 12px; }
-  .sira-rozet { padding-left: 12px; }
-  .sira-rozet img { width: 76px; }
+  /* telefonda rozetler ödüllerin altına iner (yan yana dururken ödüller iki sütuna sıkışıyordu) */
+  .odul-panel { gap: 12px; flex-direction: column; align-items: stretch; }
+  .sira-rozet { max-width: none; gap: 8px; padding: 12px 0 0; border-left: 0; border-top: 2px solid var(--kahve-4); }
+  .sira-rozet img { width: 52px; }
+  .sira-rozet .rozet-tek:first-child img { width: 76px; }
 }
 
 @media print {

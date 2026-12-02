@@ -117,7 +117,6 @@
     return ONBELLEK.get(sec);
   };
   const siraHaritasi = (l) => new Map(l.filter((o) => o.aktif).map((o, i) => [o.id, i + 1]));
-  const SIRA_HEPSI = siraHaritasi(tum("hepsi"));
   // bilinmeyen alan: hiçbir kaynakta yoksa "–"
   const bilinmezMi = (r, alanlar) => alanlar.some((a) => r.bilinmez && r.bilinmez[a]);
   const hepsiBilinmez = (r, alanlar) => alanlar.some((a) => !(r.bilinen && r.bilinen[a]));
@@ -287,17 +286,34 @@
     const v = (V.odul_surum || {})[ad];
     return `img/odul/${ad}${v ? "?v=" + v : ""}`;
   };
-  /* Sıralama rozeti (Lovable'da çizildi, betikler/rozet_hazirla.py hazırlar; Furkan 2026-12-02): klan sırası 1–22
-     için ABD ordusu rütbelerinden uyarlanmış birer arma. Sıra, portredeki eski etiketteki gibi Hepsi + Tüm zamanlar.
-     Rozetin altında yazı yok (Furkan 2026-12-02); sıra ve rütbe yalnız görselin alt metninde.
-     Görseli olmayan sıralarda (23 ve sonrası) rozet çıkmaz. */
+  /* Sıralama rozetleri (Lovable'da çizildi, betikler/rozet_hazirla.py hazırlar): klan sırası 1–22 için ABD ordusu
+     rütbelerinden uyarlanmış birer arma. Rozet dönem dönem verilir ve kalır (Furkan 2026-12-03): Kuruluş Dönemi'nin
+     son sırası ilk rozettir; sonra her ay kapanınca (ödüllerle aynı ölçümde) o ayın klan sırası (Hepsi, MVP) yeni
+     rozet olarak eskilerin yanına eklenir. Süren ayın rozeti olmaz. En yeni rozet önde ve büyük.
+     Rozetin altında yazı yok (Furkan 2026-12-02); dönem, sıra ve rütbe yalnız ipucunda ve alt metinde.
+     Görseli olmayan sıralarda (23 ve sonrası) o dönemin rozeti çıkmaz. */
+  const ROZET_TURLERI = new Set(["kurulus", "ay"]);
+  const ROZETLER = (() => {
+    const m = new Map();
+    for (const { d, s } of TOREN) {
+      if (!ROZET_TURLERI.has(d.tur)) continue;
+      s.aktif.forEach((o, i) => {
+        if (!m.has(o.id)) m.set(o.id, []);
+        m.get(o.id).push({ d, n: i + 1 });
+      });
+    }
+    for (const l of m.values()) l.sort((a, b) => yeniOnce(a.d, b.d));
+    return m;
+  })();
   const siraRozeti = (id) => {
-    const n = SIRA_HEPSI.get(id);
-    const ad = n && `sira-${String(n).padStart(2, "0")}.webp`;
-    const v = ad && (V.rozet_surum || {})[ad];
-    if (!v) return "";
-    const etiket = `${t("d_sira", { n })} · ${t("rutbe_" + n)}`;
-    return `<div class="sira-rozet"><img src="img/rozet/${ad}?v=${v}" width="96" height="144" alt="${kac(etiket)}" loading="lazy"></div>`;
+    const parcalar = (ROZETLER.get(id) || []).map(({ d, n }) => {
+      const ad = `sira-${String(n).padStart(2, "0")}.webp`;
+      const v = (V.rozet_surum || {})[ad];
+      if (!v) return "";
+      const etiket = `${donemAdi(d)} · ${t("d_sira", { n })} · ${t("rutbe_" + n)}`;
+      return `<span class="rozet-tek" role="img" aria-label="${kac(etiket)}" data-ipucu="${ipu(etiket)}"><img src="img/rozet/${ad}?v=${v}" width="96" height="144" alt="" loading="lazy"></span>`;
+    }).filter(Boolean);
+    return parcalar.length ? `<div class="sira-rozet">${parcalar.join("")}</div>` : "";
   };
   const odulAdi = (md, sira) => (md.tek ? odulTemelAdi(md) : `${t("sira_" + Math.min(sira, 3))} ${odulTemelAdi(md)}`);
   const odulResmi = (md, sira, en) => `<img class="odul-img" src="${odulGorsel(md, sira)}" width="${en}" height="${en}" alt="" loading="lazy">`;
