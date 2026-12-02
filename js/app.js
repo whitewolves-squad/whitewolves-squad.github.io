@@ -14,8 +14,9 @@
 
   const depoOku = (k, v) => { try { return localStorage.getItem(k) || v; } catch (e) { return v; } };
   const depoYaz = (k, v) => { try { localStorage.setItem(k, v); } catch (e) { /* depolama yok */ } };
-  let dil = depoOku("ww-dil", "tr");
-  if (!METIN[dil]) dil = "tr";
+  // İlk açılış İngilizce (Furkan, 2026-12-02); ziyaretçi TR'ye geçerse seçimi tarayıcısında hatırlanır (ww-dil).
+  let dil = depoOku("ww-dil", "en");
+  if (!METIN[dil]) dil = "en";
   let kaynak = depoOku("ww-kaynak", "hepsi");
   if (!SECIMLER.includes(kaynak)) kaynak = "hepsi";
   const DONEM_SECIM = ["tum", "sezon", "ay"];
