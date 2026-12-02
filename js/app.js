@@ -288,11 +288,12 @@
   };
   /* Sıralama rozetleri (Lovable'da çizildi, betikler/rozet_hazirla.py hazırlar): klan sırası 1–22 için ABD ordusu
      rütbelerinden uyarlanmış birer arma. Rozet dönem dönem verilir ve kalır (Furkan 2026-12-03): Kuruluş Dönemi'nin
-     son sırası ilk rozettir; sonra her ay kapanınca (ödüllerle aynı ölçümde) o ayın klan sırası (Hepsi, MVP) yeni
-     rozet olarak eskilerin yanına eklenir. Süren ayın rozeti olmaz. En yeni rozet önde ve büyük.
+     son sırası ilk rozettir; sonra her ay ve her mevsim kapanınca (ödüllerle aynı ölçümde) o dönemin klan sırası
+     (Hepsi, MVP) yeni rozet olarak eskilerin yanına eklenir (mevsim: Furkan 2026-12-03). Süren dönemin rozeti olmaz.
+     En yeni rozet önde ve büyük; aynı gün biten mevsim ile ay yan yana gelirse mevsim önde (ödül rafındaki gibi).
      Rozetin altında yazı yok (Furkan 2026-12-02); dönem, sıra ve rütbe yalnız ipucunda ve alt metinde.
      Görseli olmayan sıralarda (23 ve sonrası) o dönemin rozeti çıkmaz. */
-  const ROZET_TURLERI = new Set(["kurulus", "ay"]);
+  const ROZET_TURLERI = new Set(["kurulus", "ay", "sezon"]);
   const ROZETLER = (() => {
     const m = new Map();
     for (const { d, s } of TOREN) {
