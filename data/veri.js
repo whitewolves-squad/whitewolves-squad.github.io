@@ -117,7 +117,6 @@ window.WW_VERI = {
    "id": "bicak",
    "alan": "bicak",
    "tur": "toplam",
-   "baslangic": "2026-12-01",
    "tr": "En çok bıçakla indirme",
    "en": "Most knife kills",
    "gorsel": "bicak",
@@ -477,8 +476,8 @@ window.WW_VERI = {
      "dakika": 12864,
      "yaralama": 1964,
      "tk": 14,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 13,
+     "canlandirilma": 323
     },
     "es4t": {
      "mac": 317,
@@ -496,8 +495,8 @@ window.WW_VERI = {
      "dakika": 13884,
      "yaralama": 2280,
      "tk": 19,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 149,
+     "canlandirilma": 264
     },
     "foro": {
      "mac": 183,
@@ -515,8 +514,8 @@ window.WW_VERI = {
      "dakika": 7104,
      "yaralama": 1282,
      "tk": 12,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 7,
+     "canlandirilma": 238
     },
     "thecaptain": {
      "mac": 272,
@@ -534,8 +533,8 @@ window.WW_VERI = {
      "dakika": 10974,
      "yaralama": 1571,
      "tk": 12,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 5,
+     "canlandirilma": 313
     },
     "mactavish": {
      "mac": 135,
@@ -553,8 +552,8 @@ window.WW_VERI = {
      "dakika": 5424,
      "yaralama": 1178,
      "tk": 7,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 3,
+     "canlandirilma": 133
     },
     "ronnie": {
      "mac": 144,
@@ -572,8 +571,8 @@ window.WW_VERI = {
      "dakika": 5850,
      "yaralama": 993,
      "tk": 7,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 4,
+     "canlandirilma": 176
     },
     "we1sent": {
      "mac": 120,
@@ -591,8 +590,8 @@ window.WW_VERI = {
      "dakika": 5076,
      "yaralama": 1568,
      "tk": 12,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 8,
+     "canlandirilma": 116
     },
     "canox": {
      "mac": 85,
@@ -610,8 +609,8 @@ window.WW_VERI = {
      "dakika": 3192,
      "yaralama": 426,
      "tk": 5,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 4,
+     "canlandirilma": 146
     },
     "miral": {
      "mac": 102,
@@ -629,8 +628,8 @@ window.WW_VERI = {
      "dakika": 4176,
      "yaralama": 462,
      "tk": 2,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 1,
+     "canlandirilma": 114
     },
     "nesquik": {
      "mac": 126,
@@ -648,8 +647,8 @@ window.WW_VERI = {
      "dakika": 4921,
      "yaralama": 359,
      "tk": 1,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 3,
+     "canlandirilma": 169
     },
     "peal-harmony": {
      "mac": 41,
@@ -667,8 +666,8 @@ window.WW_VERI = {
      "dakika": 1578,
      "yaralama": 368,
      "tk": 3,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 0,
+     "canlandirilma": 60
     },
     "kreuzz": {
      "mac": 55,
@@ -686,8 +685,8 @@ window.WW_VERI = {
      "dakika": 2190,
      "yaralama": 598,
      "tk": 3,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 1,
+     "canlandirilma": 47
     },
     "berkj": {
      "mac": 100,
@@ -705,8 +704,8 @@ window.WW_VERI = {
      "dakika": 3348,
      "yaralama": 289,
      "tk": 8,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 0,
+     "canlandirilma": 103
     },
     "the-pro": {
      "mac": 30,
@@ -724,8 +723,8 @@ window.WW_VERI = {
      "dakika": 1272,
      "yaralama": 220,
      "tk": 1,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 2,
+     "canlandirilma": 37
     },
     "bbm": {
      "mac": 40,
@@ -743,8 +742,8 @@ window.WW_VERI = {
      "dakika": 1343,
      "yaralama": 182,
      "tk": 1,
-     "bicak": null,
-     "canlandirilma": null
+     "bicak": 1,
+     "canlandirilma": 33
     },
     "erenkrkc": {
      "mac": 66,
