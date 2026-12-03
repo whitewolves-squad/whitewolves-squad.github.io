@@ -52,26 +52,6 @@ window.WW_VERI = {
    "odul_en": "Dog Tags"
   },
   {
-   "id": "mekanize",
-   "alan": "kill_m",
-   "tur": "toplam",
-   "tr": "En çok mekanize öldürme",
-   "en": "Top vehicle slayer",
-   "gorsel": "palet",
-   "odul_tr": "Palet",
-   "odul_en": "Track"
-  },
-  {
-   "id": "medic_cok",
-   "alan": "revive",
-   "tur": "toplam",
-   "tr": "En çok sıhhiyecilik",
-   "en": "Most revives",
-   "gorsel": "bandaj",
-   "odul_tr": "Bandaj",
-   "odul_en": "Bandage"
-  },
-  {
    "id": "keskin",
    "alan": "kd_p",
    "tur": "oran",
@@ -84,6 +64,26 @@ window.WW_VERI = {
    "gorsel": "keskin-mermi",
    "odul_tr": "Keskin Mermi",
    "odul_en": "Sharp Bullet"
+  },
+  {
+   "id": "bicak",
+   "alan": "bicak",
+   "tur": "toplam",
+   "tr": "En çok bıçakla indirme",
+   "en": "Most knife kills",
+   "gorsel": "bicak",
+   "odul_tr": "Bıçak",
+   "odul_en": "Knife"
+  },
+  {
+   "id": "mekanize",
+   "alan": "kill_m",
+   "tur": "toplam",
+   "tr": "En çok mekanize öldürme",
+   "en": "Top vehicle slayer",
+   "gorsel": "palet",
+   "odul_tr": "Palet",
+   "odul_en": "Track"
   },
   {
    "id": "mekanize_kd",
@@ -100,30 +100,6 @@ window.WW_VERI = {
    "odul_en": "Armor Plate"
   },
   {
-   "id": "medic",
-   "alan": "revive_mac",
-   "tur": "oran",
-   "min": {
-    "alan": "mac",
-    "deger": 20
-   },
-   "tr": "En iyi sıhhiyeci",
-   "en": "Top medic",
-   "gorsel": "kalp",
-   "odul_tr": "Kalp",
-   "odul_en": "Heart"
-  },
-  {
-   "id": "bicak",
-   "alan": "bicak",
-   "tur": "toplam",
-   "tr": "En çok bıçakla indirme",
-   "en": "Most knife kills",
-   "gorsel": "bicak",
-   "odul_tr": "Bıçak",
-   "odul_en": "Knife"
-  },
-  {
    "id": "lider",
    "alan": "sl_orani",
    "tur": "oran",
@@ -136,6 +112,30 @@ window.WW_VERI = {
    "gorsel": "yumruk",
    "odul_tr": "Yumruk",
    "odul_en": "Fist"
+  },
+  {
+   "id": "medic_cok",
+   "alan": "revive",
+   "tur": "toplam",
+   "tr": "En çok sıhhiyecilik",
+   "en": "Most revives",
+   "gorsel": "bandaj",
+   "odul_tr": "Bandaj",
+   "odul_en": "Bandage"
+  },
+  {
+   "id": "medic",
+   "alan": "revive_mac",
+   "tur": "oran",
+   "min": {
+    "alan": "mac",
+    "deger": 20
+   },
+   "tr": "En iyi sıhhiyeci",
+   "en": "Top medic",
+   "gorsel": "kalp",
+   "odul_tr": "Kalp",
+   "odul_en": "Heart"
   },
   {
    "id": "tk",
@@ -152,13 +152,13 @@ window.WW_VERI = {
  ],
  "yildiz_sirasi": [
   "piyade",
-  "mekanize",
-  "medic_cok",
   "keskin",
-  "mekanize_kd",
-  "medic",
   "bicak",
+  "mekanize",
+  "mekanize_kd",
   "lider",
+  "medic_cok",
+  "medic",
   "tk"
  ],
  "odul_surum": {
@@ -168,27 +168,27 @@ window.WW_VERI = {
   "kunye-altin.webp": "8e11940dd7",
   "kunye-gumus.webp": "1216effc4a",
   "kunye-bronz.webp": "ab4c0335ee",
-  "palet-altin.webp": "05a1db6996",
-  "palet-gumus.webp": "11d3b17fa9",
-  "palet-bronz.webp": "9fac6ae5f6",
-  "bandaj-altin.webp": "1c1b65196b",
-  "bandaj-gumus.webp": "0b41b6b83a",
-  "bandaj-bronz.webp": "69b966500f",
   "keskin-mermi-altin.webp": "1484670287",
   "keskin-mermi-gumus.webp": "07a1ecd9a9",
   "keskin-mermi-bronz.webp": "cfd7fe5e4b",
-  "zirh-plakasi-altin.webp": "66992cdfcb",
-  "zirh-plakasi-gumus.webp": "2b3765745e",
-  "zirh-plakasi-bronz.webp": "cb245874b2",
-  "kalp-altin.webp": "5007a4eb7d",
-  "kalp-gumus.webp": "3af8cfec6f",
-  "kalp-bronz.webp": "0c5d1e70c8",
   "bicak-altin.webp": "5239f2b547",
   "bicak-gumus.webp": "0d226103f2",
   "bicak-bronz.webp": "8b8f64f72c",
+  "palet-altin.webp": "05a1db6996",
+  "palet-gumus.webp": "11d3b17fa9",
+  "palet-bronz.webp": "9fac6ae5f6",
+  "zirh-plakasi-altin.webp": "66992cdfcb",
+  "zirh-plakasi-gumus.webp": "2b3765745e",
+  "zirh-plakasi-bronz.webp": "cb245874b2",
   "yumruk-altin.webp": "2ac740a902",
   "yumruk-gumus.webp": "2432099cab",
   "yumruk-bronz.webp": "e352a84a5c",
+  "bandaj-altin.webp": "1c1b65196b",
+  "bandaj-gumus.webp": "0b41b6b83a",
+  "bandaj-bronz.webp": "69b966500f",
+  "kalp-altin.webp": "5007a4eb7d",
+  "kalp-gumus.webp": "3af8cfec6f",
+  "kalp-bronz.webp": "0c5d1e70c8",
   "geri-donen-kursun.webp": "cea94c3181"
  },
  "rozet_surum": {

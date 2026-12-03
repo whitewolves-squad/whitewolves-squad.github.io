@@ -491,14 +491,16 @@
     const aktif = l.filter((o) => o.aktif);
     if (!aktif.length) return "";
     const liste = mvpDahil || !YILDIZ_MADALYALARI.length ? MADALYALAR : YILDIZ_MADALYALARI;
-    const kalemler = liste.filter((md) => mvpDahil || md.alan !== "mvp").map((md) => madalyaHesap(md, aktif, carpan)).filter((r) => r.kazanan.length);
+    // kazananı olmayan kategori de yerinde durur ("–"): satırlar her zaman piyade / mekanize / sıhhiye kalır (Furkan, 2026-12-03)
+    const kalemler = liste.filter((md) => mvpDahil || md.alan !== "mvp").map((md) => madalyaHesap(md, aktif, carpan));
     const duzen = kartDuzeni(kalemler.map((r) => r.md));
     return `<div class="izgara ${duzen.sinif} yildiz-izgara">${kalemler.map((r, i) => {
       // şart satırı boşken de yer kaplar: kartlardaki 1-2-3 satırları aynı hizada durur
       const sart = `<span class="sart">${sartYazisi(r.md, carpan)}</span>`;
       return `<div class="panel yildiz${duzen.siniflar[i] ? " " + duzen.siniflar[i] : ""}"><div class="unvan">${kac(madalyaAdi(r.md))}</div>${sart}
-        <ol class="yildiz-sira">${r.ilkUc.map(({ o, sira }) => `<li><span class="no m${Math.min(sira, 3)}">${sira}</span>
-          <a href="#oyuncu/${encodeURIComponent(o.id)}"><img src="${resim(o.id)}" alt="" loading="lazy"><span><b>${kac(ad(o.id))}</b><small>${madalyaDeger(r.md, o)}</small></span></a></li>`).join("")}</ol>
+        ${r.ilkUc.length ? `<ol class="yildiz-sira">${r.ilkUc.map(({ o, sira }) => `<li><span class="no m${Math.min(sira, 3)}">${sira}</span>
+          <a href="#oyuncu/${encodeURIComponent(o.id)}"><img src="${resim(o.id)}" alt="" loading="lazy"><span><b>${kac(ad(o.id))}</b><small>${madalyaDeger(r.md, o)}</small></span></a></li>`).join("")}</ol>`
+          : `<p class="bos" style="padding:10px">–</p>`}
       </div>`;
     }).join("")}</div>`;
   }
