@@ -378,11 +378,17 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
 .odul .unvan { font-family: var(--etiket); text-transform: uppercase; letter-spacing: 1px; color: var(--krem-2); font-size: 13px; }
 .odul .sart { font-family: var(--etiket); font-size: 12px; color: var(--soluk); min-height: 15px; }
 .odul .yildiz-sira { margin: 0; align-content: start; }
-/* beş sütunlu ödül ızgarasında kart dar: görsel üstte, adlar altında */
-.odul-izgara.izgara-5 .odul-ust { flex-direction: column; align-items: flex-start; gap: 8px; }
-.odul-izgara.izgara-5 .kupa-adi { font-size: 21px; }
-.odul-izgara.izgara-5 .yildiz-sira a img { display: none; } /* dar kartta oyuncu resmi yer kaplamasın: ödül nesnesi sırayı zaten gösteriyor */
-.odul-izgara.izgara-5 .yildiz-sira b { font-size: 17px; white-space: normal; overflow-wrap: anywhere; }
+/* geniş MVP kartı (Furkan, 2026-12-03): ızgarada son satır eksik kalacaksa MVP üstte tek başına, yatay ve büyük */
+.izgara > .mvp-genis { grid-column: 1 / -1; }
+.odul.mvp-genis { flex-direction: row; align-items: center; gap: 28px; padding: 18px 26px; }
+.odul.mvp-genis .odul-ust { flex: 0 0 auto; gap: 18px; }
+.odul.mvp-genis .kupa-adi { font-size: 36px; }
+.odul.mvp-genis .unvan { font-size: 15px; }
+.mvp-genis .yildiz-sira { flex: 1; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; }
+.odul.mvp-genis .yildiz-sira li { grid-template-columns: 54px minmax(0, 1fr); }
+.mvp-genis .yildiz-sira img { width: 46px; height: 62px; }
+.mvp-genis .yildiz-sira b { font-size: 23px; }
+.mvp-genis .yildiz-sira small { font-size: 14px; }
 .odul .yildiz-sira li { grid-template-columns: 38px minmax(0, 1fr); }
 /* MVP en önemli ödül: tam genişlik, büyük görsel */
 /* başlık + sağda dönem düğmeleri */
@@ -426,9 +432,13 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
 /* ---------- duyarlı ---------- */
 @media (max-width: 960px) {
   .izgara-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  /* 10 kartlık ödül ve yıldız ızgarası (bıçak ödülüyle, 2026-12-03): tablette 2 sütun, 5 satır; 3 sütunda son satır tek kalırdı */
-  .odul-izgara.izgara-5, .yildiz-izgara.izgara-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .yildiz-izgara.izgara-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 9 yıldız kartı tablette de 3×3 */
+  /* geniş MVP kartı tablette: görsel ve ad üstte, üç kazanan altta yan yana, daha küçük */
+  .odul.mvp-genis { flex-direction: column; align-items: stretch; gap: 12px; padding: 16px; }
+  .odul.mvp-genis .yildiz-sira li { grid-template-columns: 38px minmax(0, 1fr); }
+  .mvp-genis .yildiz-sira img { width: 34px; height: 46px; }
+  .mvp-genis .yildiz-sira b { font-size: 18px; }
+  .mvp-genis .yildiz-sira small { font-size: 13px; }
   .izgara-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .izgara-4 > .kutu.genis { grid-column: auto; }
   .izgara-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -451,7 +461,10 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
   .kk-satir { grid-template-columns: 44px 1fr 86px 1fr 44px; gap: 6px; font-size: 13px; }
   .kk-satir .olcu { font-size: 11px; }
   .kk-satir .sayi { font-size: 15px; }
-  .yildiz-izgara, .odul-izgara, .yildiz-izgara.izgara-5, .odul-izgara.izgara-5, .yildiz-izgara.izgara-3 { grid-template-columns: 1fr; }
+  .yildiz-izgara, .odul-izgara, .yildiz-izgara.izgara-3 { grid-template-columns: 1fr; }
+  .odul.mvp-genis { flex-direction: column; align-items: stretch; gap: 10px; padding: 14px; }
+  .mvp-genis .yildiz-sira { grid-template-columns: 1fr; }
+  .odul.mvp-genis .kupa-adi { font-size: 28px; }
   /* telefonda rozetler ödüllerin altına iner (yan yana dururken ödüller iki sütuna sıkışıyordu) */
   .odul-panel { gap: 12px; flex-direction: column; align-items: stretch; }
   .sira-rozet { max-width: none; gap: 8px; padding: 12px 0 0; border-left: 0; border-top: 2px solid var(--kahve-4); }

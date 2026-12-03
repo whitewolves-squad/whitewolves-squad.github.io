@@ -348,16 +348,26 @@
   const donemAraligi = (d) => (d.tur === "kurulus"
     ? t("kurulus_aralik", { t: tarihYaz(d.bitO.tarih) })
     : t("donem_aralik", { a: tarihYaz(d.basO.tarih), b: tarihYaz(donemBitO(d).tarih) }));
-  // kart ızgarasının sütun sayısı kart sayısına göre, satırlar dolu ve simetrik kalsın diye (bıçak ödülüyle 10. kart, 2026-12-03):
-  // 10 kart 5×2, 9 kart 3×3, 8 kart 4×2; tam bölünmeyende 4 sütun
-  const kolonSinifi = (n) => (n >= 5 && n % 5 === 0 && n % 4 !== 0 ? "izgara-5" : n % 3 === 0 && n % 4 !== 0 ? "izgara-3" : "izgara-4");
+  // kart ızgarasının sütun sayısı kart sayısına göre, satırlar dolu ve simetrik kalsın diye: 9 kart 3×3, 8 kart 4×2, öteki 4 sütun.
+  const kolonSayisi = (n) => (n % 3 === 0 && n % 4 !== 0 ? 3 : 4);
+  const kolonSinifi = (n) => "izgara-" + kolonSayisi(n);
+  /* Son satır eksik kalacaksa ve ilk kart MVP ise MVP üstte tek başına, tam genişlikte ve yatay durur, ötekiler 3 (ya da 4)
+     sütun dolar (Furkan, 2026-12-03: "3×3 bozulacaksa MVP uzun olsun, önemli ödül"): bıçakla 10 kart = geniş MVP + 3×3. */
+  function kartDuzeni(mdler) {
+    const n = mdler.length;
+    if (n % kolonSayisi(n) === 0 || !mdler[0] || mdler[0].alan !== "mvp" || n - 1 < 3) return { sinif: kolonSinifi(n), genis: false };
+    const k = n - 1, c = k % 3 === 0 ? 3 : k % 4 === 0 ? 4 : 0;
+    return c ? { sinif: "izgara-" + c, genis: true } : { sinif: kolonSinifi(n), genis: false };
+  }
   // tamamlanmış dönemin ödül kartları; MVP (Kurt) ilk sırada ama ötekilerle aynı boyda: 9 kart 3×3 simetrik ızgara (Furkan, 2026-12-02)
   function odulKartlari(d, s) {
-    return `<div class="izgara ${kolonSinifi(s.sonuc.length)} odul-izgara">${s.sonuc.map((r) => {
+    const duzen = kartDuzeni(s.sonuc.map((r) => r.md));
+    return `<div class="izgara ${duzen.sinif} odul-izgara">${s.sonuc.map((r) => {
       const sart = sartYazisi(r.md, minCarpan(d));
-      return `<div class="panel odul">
-        <div class="odul-ust">${odulResmi(r.md, 1, 88)}<div><span class="kupa-adi">${kac(odulTemelAdi(r.md))}</span><span class="unvan">${kac(madalyaAdi(r.md))}</span><span class="sart">${sart}</span></div></div>
-        ${r.ilkUc.length ? `<ol class="yildiz-sira">${r.ilkUc.map(({ o, sira }) => `<li>${odulSar(odulResmi(r.md, sira, 38), odulAdi(r.md, sira))}
+      const genis = duzen.genis && r.md.alan === "mvp";
+      return `<div class="panel odul${genis ? " mvp-genis" : ""}">
+        <div class="odul-ust">${odulResmi(r.md, 1, genis ? 150 : 88)}<div><span class="kupa-adi">${kac(odulTemelAdi(r.md))}</span><span class="unvan">${kac(madalyaAdi(r.md))}</span><span class="sart">${sart}</span></div></div>
+        ${r.ilkUc.length ? `<ol class="yildiz-sira">${r.ilkUc.map(({ o, sira }) => `<li>${odulSar(odulResmi(r.md, sira, genis ? 54 : 38), odulAdi(r.md, sira))}
           <a href="#oyuncu/${encodeURIComponent(o.id)}"><img src="${resim(o.id)}" alt="" loading="lazy"><span><b>${kac(ad(o.id))}</b><small>${madalyaDeger(r.md, o)}</small></span></a></li>`).join("")}</ol>`
           : `<p class="bos" style="padding:10px">${sart ? t("sart_yok", { s: sart }) : "–"}</p>`}
       </div>`;
@@ -475,10 +485,11 @@
     if (!aktif.length) return "";
     const liste = mvpDahil || !YILDIZ_MADALYALARI.length ? MADALYALAR : YILDIZ_MADALYALARI;
     const kalemler = liste.filter((md) => mvpDahil || md.alan !== "mvp").map((md) => madalyaHesap(md, aktif, carpan)).filter((r) => r.kazanan.length);
-    return `<div class="izgara ${kolonSinifi(kalemler.length)} yildiz-izgara">${kalemler.map((r) => {
+    const duzen = mvpDahil ? kartDuzeni(kalemler.map((r) => r.md)) : { sinif: kolonSinifi(kalemler.length), genis: false };
+    return `<div class="izgara ${duzen.sinif} yildiz-izgara">${kalemler.map((r) => {
       // şart satırı boşken de yer kaplar: kartlardaki 1-2-3 satırları aynı hizada durur
       const sart = `<span class="sart">${sartYazisi(r.md, carpan)}</span>`;
-      return `<div class="panel yildiz"><div class="unvan">${kac(madalyaAdi(r.md))}</div>${sart}
+      return `<div class="panel yildiz${duzen.genis && r.md.alan === "mvp" ? " mvp-genis" : ""}"><div class="unvan">${kac(madalyaAdi(r.md))}</div>${sart}
         <ol class="yildiz-sira">${r.ilkUc.map(({ o, sira }) => `<li><span class="no m${Math.min(sira, 3)}">${sira}</span>
           <a href="#oyuncu/${encodeURIComponent(o.id)}"><img src="${resim(o.id)}" alt="" loading="lazy"><span><b>${kac(ad(o.id))}</b><small>${madalyaDeger(r.md, o)}</small></span></a></li>`).join("")}</ol>
       </div>`;
