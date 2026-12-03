@@ -151,9 +151,9 @@ table.duz tr.mac-bosluk td { padding: 0 10px; text-align: center; color: var(--s
   background: var(--kahve-2); border: 2px solid var(--kahve-4); border-radius: 8px; padding: 12px 14px;
   display: flex; flex-direction: column; gap: 2px; min-width: 0;
 }
-.kutu .etk { font-family: var(--etiket); text-transform: uppercase; letter-spacing: 1px; font-size: 13px; color: var(--soluk); }
+.kutu .etk { font-family: var(--etiket); text-transform: uppercase; letter-spacing: 1px; font-size: 13px; color: var(--altin-acik); } /* Furkan 2026-12-04: ince yazılar altın */
 .kutu .deger { font-family: var(--baslik); font-size: 34px; line-height: 1.05; color: var(--krem); }
-.kutu .ek { font-size: 13px; color: var(--soluk); }
+.kutu .ek { font-size: 13px; color: var(--altin-acik); }
 
 /* ---------- kürsü ---------- */
 .kursu { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 16px; align-items: end; }
@@ -484,7 +484,7 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
   body { background: #fff; color: #000; }
   .ust, .alt, .ornek-uyari, .arac-cubugu .dugme, .menu { display: none !important; }
   .panel, .kutu { background: #fff !important; color: #000 !important; border-color: #999 !important; box-shadow: none !important; }
-  .kutu .deger, td .oy, .panel-baslik, thead th { color: #000 !important; }
+  .kutu .deger, .kutu .etk, .kutu .ek, td .oy, .panel-baslik, thead th { color: #000 !important; }
   thead th { background: #eee !important; }
 }
 @media (prefers-reduced-motion: reduce) {
