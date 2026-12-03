@@ -870,10 +870,10 @@
             ${kutu(t("s_olum_m"), isaretli(o, ["olum_m"], say(o.olum_m)), mbB("olum_m"))}
             ${kutu(t("s_kd_m"), isaretli(o, ["kill_m", "olum_m"], say(o.kd_m, 2)), isaretli(o, ["kill_m", "olum_m"], `${say(o.kill_m)} / ${say(o.olum_m)}`).replace(/^–$/, ""))}
             ${kutu(t("s_sl_orani"), o.slo_payda ? yuzde(o.sl_orani * 100) : "–", o.slo_payda ? t("u_sl_orani", { a: say(o.slo_pay), b: say(o.slo_payda) }) : "")}
-            ${kutu(t("s_yaralama"), isaretli(o, ["yaralama"], say(o.yaralama)), mbB("yaralama"), "genis")}
-            ${kutu(t("s_tk"), isaretli(o, ["tk"], say(o.tk)), mbB("tk"), "genis")}
-            ${kutu(t("s_bicak"), isaretli(o, ["bicak"], say(o.bicak)), mbH("bicak"), "genis")}
-            ${kutu(t("s_alinan"), isaretli(o, ["canlandirilma"], say(o.canlandirilma)), mbH("canlandirilma"), "genis")}
+            ${kutu(t("s_yaralama"), isaretli(o, ["yaralama"], say(o.yaralama)), mbB("yaralama"))}
+            ${kutu(t("s_tk"), isaretli(o, ["tk"], say(o.tk)), mbB("tk"))}
+            ${kutu(t("s_bicak"), isaretli(o, ["bicak"], say(o.bicak)), mbH("bicak"))}
+            ${kutu(t("s_alinan"), isaretli(o, ["canlandirilma"], say(o.canlandirilma)), mbH("canlandirilma"))}
           </div>
           <p class="kapsam" style="margin:0">${t("d_not", { k: KAYNAKLAR.filter((k) => parca[k].aktif).map((k) => kac(kaynakAdi(k))).join(" + "), t: tarihYaz(SON.tarih) })}</p>`
           : `<div class="panel"><p class="bos">${t("yok")}</p></div>`}

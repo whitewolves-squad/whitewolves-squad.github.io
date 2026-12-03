@@ -102,7 +102,6 @@ main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; outline: none
 .izgara > *, .dosya > *, .kursu > *, .kk-yuzler > * { min-width: 0; }
 .izgara-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .izgara-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.izgara-4 > .kutu.genis { grid-column: span 2; } /* oyuncu sayfasının son satırı: iki kutu dört sütunu doldurur */
 .izgara-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .izgara-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* ödül ve yıldız kartları: 6 sütun, kart başına 2 → 3 kart yan yana; eksik son satır ortada (Furkan, 2026-12-03) */
@@ -449,7 +448,6 @@ td.mvp { font-weight: 700; color: var(--altin-acik); }
   .mvp-genis .yildiz-sira b { font-size: 18px; }
   .mvp-genis .yildiz-sira small { font-size: 13px; }
   .izgara-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .izgara-4 > .kutu.genis { grid-column: auto; }
   .izgara-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dosya { grid-template-columns: 1fr; }
   .dosya-portre img { height: 340px; }
