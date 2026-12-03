@@ -51,6 +51,15 @@
 
   /* Bir oyuncunun bir ölçümdeki (bas verilirse iki ölçüm farkındaki) kaydı, seçili kaynakların toplamı.
      Bir kaynakta bilinmeyen alan (null) toplama girmez, r.bilinmez[alan] işaretlenir. */
+  function tabanYedek(bit, bas, k, id, a) {
+    const i0 = OLCUMLER.indexOf(bas), i1 = OLCUMLER.indexOf(bit);
+    if (i0 < 0 || i1 < 0) return null;
+    for (let i = i0 + 1; i <= i1; i++) {
+      const z = OLCUMLER[i][k] && OLCUMLER[i][k][id];
+      if (z && z[a] != null) return z[a];
+    }
+    return null;
+  }
   function kayit(bit, bas, id, sec) {
     const r = { id, kaynak: {}, bilinmez: {}, bilinen: {}, slo_pay: 0, slo_payda: 0 };
     ALAN.forEach((a) => { r[a] = 0; });
@@ -63,7 +72,11 @@
       if (bas && !y) continue;
       bulundu = true;
       r.kaynak[k] = true;
-      const d = (a) => (x[a] == null || (y && y[a] == null) ? null : x[a] - ((y && y[a]) || 0));
+      // dönem tabanında bilinmeyen (null) alan: dönem içinde o alanın ilk okunduğu ölçüm taban olur. İlk okunan
+      // "tüm zamanlar" değeri döneme kaymaz; tabandan önceki birkaç maç sayılmaz (Furkan, 2026-12-03: bıçak ödülü
+      // Aralık'tan, 3 Aralık okumasından sayılır; HARP profili sonradan açılan üyelerin SL maçı da böyle).
+      const taban = (a) => (!y ? 0 : y[a] != null ? y[a] : tabanYedek(bit, bas, k, id, a));
+      const d = (a) => { if (x[a] == null) return null; const tb = taban(a); return tb == null ? null : x[a] - tb; };
       for (const a of ALAN) {
         const v = d(a);
         if (v == null) r.bilinmez[a] = true; else { r[a] += v; r.bilinen[a] = true; }
@@ -247,7 +260,9 @@
     if (!veriVar(d)) return null;
     const l = liste(donemBitO(d), d.basO, "hepsi");
     const aktif = l.filter((o) => o.aktif);
-    return { l, aktif, sonuc: MADALYALAR.map((md) => madalyaHesap(md, aktif, minCarpan(d))) };
+    // "baslangic" (YYYY-AA-GG) olan kategori o tarihten önce başlayan dönemlerde (Kuruluş dahil) verilmez (bıçak: 2026-12-01)
+    const gecerli = MADALYALAR.filter((md) => !md.baslangic || (d.bas && d.bas >= md.baslangic));
+    return { l, aktif, sonuc: gecerli.map((md) => madalyaHesap(md, aktif, minCarpan(d))) };
   }
   // ödül verilen dönemler: Kuruluş + biten aylar ve mevsimler
   const TOREN = [KURULUS, ...AYLAR.filter((d) => d.bitti), ...SEZONLAR.filter((d) => d.bitti)]
@@ -277,7 +292,7 @@
     if (md.alan === "tk_mac") return `${say(o.tk_mac, 2)} ${t("u_tk_mac")}`;
     if (md.alan === "dakika") return `${say(o.saat, 1)} ${t("u_saat")}`;
     if (md.alan === "mvp") return `${say(o.mvp, 1)} ${t("mvp")}`;
-    const birim = { kill: "u_kill", kill_p: "u_piyade", kill_m: "u_mekanize", arac: "u_arac", revive: "u_revive", sl: "u_sl", sl_mac: "u_sl_mac" }[md.alan];
+    const birim = { kill: "u_kill", kill_p: "u_piyade", kill_m: "u_mekanize", arac: "u_arac", revive: "u_revive", sl: "u_sl", sl_mac: "u_sl_mac", bicak: "u_bicak" }[md.alan];
     return `${say(o[md.alan])}${birim ? " " + t(birim) : ""}`;
   };
   /* Ödül nesneleri (Lovable'da çizildi, betikler/odul_hazirla.py hazırlar): her kategorinin kendi nesnesi var,
@@ -333,9 +348,12 @@
   const donemAraligi = (d) => (d.tur === "kurulus"
     ? t("kurulus_aralik", { t: tarihYaz(d.bitO.tarih) })
     : t("donem_aralik", { a: tarihYaz(d.basO.tarih), b: tarihYaz(donemBitO(d).tarih) }));
+  // kart ızgarasının sütun sayısı kart sayısına göre, satırlar dolu ve simetrik kalsın diye (bıçak ödülüyle 10. kart, 2026-12-03):
+  // 10 kart 5×2, 9 kart 3×3, 8 kart 4×2; tam bölünmeyende 4 sütun
+  const kolonSinifi = (n) => (n >= 5 && n % 5 === 0 && n % 4 !== 0 ? "izgara-5" : n % 3 === 0 && n % 4 !== 0 ? "izgara-3" : "izgara-4");
   // tamamlanmış dönemin ödül kartları; MVP (Kurt) ilk sırada ama ötekilerle aynı boyda: 9 kart 3×3 simetrik ızgara (Furkan, 2026-12-02)
   function odulKartlari(d, s) {
-    return `<div class="izgara izgara-3 odul-izgara">${s.sonuc.map((r) => {
+    return `<div class="izgara ${kolonSinifi(s.sonuc.length)} odul-izgara">${s.sonuc.map((r) => {
       const sart = sartYazisi(r.md, minCarpan(d));
       return `<div class="panel odul">
         <div class="odul-ust">${odulResmi(r.md, 1, 88)}<div><span class="kupa-adi">${kac(odulTemelAdi(r.md))}</span><span class="unvan">${kac(madalyaAdi(r.md))}</span><span class="sart">${sart}</span></div></div>
@@ -457,7 +475,7 @@
     if (!aktif.length) return "";
     const liste = mvpDahil || !YILDIZ_MADALYALARI.length ? MADALYALAR : YILDIZ_MADALYALARI;
     const kalemler = liste.filter((md) => mvpDahil || md.alan !== "mvp").map((md) => madalyaHesap(md, aktif, carpan)).filter((r) => r.kazanan.length);
-    return `<div class="izgara izgara-4 yildiz-izgara">${kalemler.map((r) => {
+    return `<div class="izgara ${kolonSinifi(kalemler.length)} yildiz-izgara">${kalemler.map((r) => {
       // şart satırı boşken de yer kaplar: kartlardaki 1-2-3 satırları aynı hizada durur
       const sart = `<span class="sart">${sartYazisi(r.md, carpan)}</span>`;
       return `<div class="panel yildiz"><div class="unvan">${kac(madalyaAdi(r.md))}</div>${sart}

@@ -66,6 +66,17 @@ window.WW_VERI = {
    "odul_en": "Sharp Bullet"
   },
   {
+   "id": "bicak",
+   "alan": "bicak",
+   "tur": "toplam",
+   "baslangic": "2026-12-01",
+   "tr": "En çok bıçakla indirme",
+   "en": "Most knife kills",
+   "gorsel": "bicak",
+   "odul_tr": "Bıçak",
+   "odul_en": "Knife"
+  },
+  {
    "id": "lider",
    "alan": "sl_orani",
    "tur": "oran",
@@ -143,6 +154,7 @@ window.WW_VERI = {
  "yildiz_sirasi": [
   "piyade",
   "keskin",
+  "bicak",
   "mekanize",
   "mekanize_kd",
   "medic_cok",
@@ -160,6 +172,9 @@ window.WW_VERI = {
   "keskin-mermi-altin.webp": "1484670287",
   "keskin-mermi-gumus.webp": "07a1ecd9a9",
   "keskin-mermi-bronz.webp": "cfd7fe5e4b",
+  "bicak-altin.webp": "5239f2b547",
+  "bicak-gumus.webp": "0d226103f2",
+  "bicak-bronz.webp": "8b8f64f72c",
   "yumruk-altin.webp": "2ac740a902",
   "yumruk-gumus.webp": "2432099cab",
   "yumruk-bronz.webp": "e352a84a5c",
