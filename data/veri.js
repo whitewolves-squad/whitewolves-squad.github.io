@@ -254,7 +254,9 @@ window.WW_VERI = {
   "sl_mac",
   "dakika",
   "yaralama",
-  "tk"
+  "tk",
+  "bicak",
+  "canlandirilma"
  ],
  "oyuncular": [
   {
@@ -459,7 +461,9 @@ window.WW_VERI = {
      "sl_mac": 171,
      "dakika": 12864,
      "yaralama": 1964,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "es4t": {
      "mac": 317,
@@ -476,7 +480,9 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 13884,
      "yaralama": 2280,
-     "tk": 19
+     "tk": 19,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 183,
@@ -493,7 +499,9 @@ window.WW_VERI = {
      "sl_mac": 75,
      "dakika": 7104,
      "yaralama": 1282,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 272,
@@ -510,7 +518,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 10974,
      "yaralama": 1571,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 135,
@@ -527,7 +537,9 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 5424,
      "yaralama": 1178,
-     "tk": 7
+     "tk": 7,
+     "bicak": null,
+     "canlandirilma": null
     },
     "ronnie": {
      "mac": 144,
@@ -544,7 +556,9 @@ window.WW_VERI = {
      "sl_mac": 24,
      "dakika": 5850,
      "yaralama": 993,
-     "tk": 7
+     "tk": 7,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 120,
@@ -561,7 +575,9 @@ window.WW_VERI = {
      "sl_mac": 13,
      "dakika": 5076,
      "yaralama": 1568,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 85,
@@ -578,7 +594,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 3192,
      "yaralama": 426,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 102,
@@ -595,7 +613,9 @@ window.WW_VERI = {
      "sl_mac": 26,
      "dakika": 4176,
      "yaralama": 462,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 126,
@@ -612,7 +632,9 @@ window.WW_VERI = {
      "sl_mac": 37,
      "dakika": 4921,
      "yaralama": 359,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 41,
@@ -629,7 +651,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1578,
      "yaralama": 368,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "kreuzz": {
      "mac": 55,
@@ -646,7 +670,9 @@ window.WW_VERI = {
      "sl_mac": 17,
      "dakika": 2190,
      "yaralama": 598,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 100,
@@ -663,7 +689,9 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 3348,
      "yaralama": 289,
-     "tk": 8
+     "tk": 8,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 30,
@@ -680,7 +708,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 1272,
      "yaralama": 220,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 40,
@@ -697,7 +727,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1343,
      "yaralama": 182,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 66,
@@ -714,7 +746,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1766,
      "yaralama": null,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 47,
@@ -731,7 +765,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1525,
      "yaralama": null,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 33,
@@ -748,7 +784,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1477,
      "yaralama": null,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 21,
@@ -765,7 +803,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 936,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "september": {
      "mac": 14,
@@ -782,7 +822,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 435,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -799,7 +841,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 169,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 3,
@@ -816,7 +860,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 135,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    },
    "anatolian": {
@@ -835,7 +881,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 188,
      "yaralama": 24,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 224,
@@ -852,7 +900,9 @@ window.WW_VERI = {
      "sl_mac": 119,
      "dakika": 7401,
      "yaralama": 1531,
-     "tk": 29
+     "tk": 29,
+     "bicak": null,
+     "canlandirilma": null
     },
     "diarrhea-cat": {
      "mac": 45,
@@ -869,7 +919,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 1258,
      "yaralama": 257,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 27,
@@ -886,7 +938,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 852,
      "yaralama": 87,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 61,
@@ -903,7 +957,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1803,
      "yaralama": 398,
-     "tk": 6
+     "tk": 6,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 66,
@@ -920,7 +976,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1821,
      "yaralama": 217,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 22,
@@ -937,7 +995,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 696,
      "yaralama": 222,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 18,
@@ -954,7 +1014,9 @@ window.WW_VERI = {
      "sl_mac": 4,
      "dakika": 551,
      "yaralama": 97,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 3,
@@ -971,7 +1033,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 58,
      "yaralama": 13,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 26,
@@ -988,7 +1052,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 730,
      "yaralama": 115,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 412,
@@ -1005,7 +1071,9 @@ window.WW_VERI = {
      "sl_mac": 248,
      "dakika": 13142,
      "yaralama": 2541,
-     "tk": 124
+     "tk": 124,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 67,
@@ -1022,7 +1090,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1984,
      "yaralama": 259,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -1039,7 +1109,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 85,
      "yaralama": 7,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 6,
@@ -1056,7 +1128,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 154,
      "yaralama": 14,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 56,
@@ -1073,7 +1147,9 @@ window.WW_VERI = {
      "sl_mac": 19,
      "dakika": 1838,
      "yaralama": 255,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 8,
@@ -1090,7 +1166,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 133,
      "yaralama": 4,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 143,
@@ -1107,7 +1185,9 @@ window.WW_VERI = {
      "sl_mac": 82,
      "dakika": 4145,
      "yaralama": 329,
-     "tk": 11
+     "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 34,
@@ -1124,7 +1204,9 @@ window.WW_VERI = {
      "sl_mac": 16,
      "dakika": 1148,
      "yaralama": 87,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 98,
@@ -1141,7 +1223,9 @@ window.WW_VERI = {
      "sl_mac": 42,
      "dakika": 2685,
      "yaralama": 230,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -1163,7 +1247,9 @@ window.WW_VERI = {
      "sl_mac": 171,
      "dakika": 12864,
      "yaralama": 1964,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "es4t": {
      "mac": 317,
@@ -1180,7 +1266,9 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 13884,
      "yaralama": 2280,
-     "tk": 19
+     "tk": 19,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 183,
@@ -1197,7 +1285,9 @@ window.WW_VERI = {
      "sl_mac": 75,
      "dakika": 7104,
      "yaralama": 1282,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 272,
@@ -1214,7 +1304,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 10974,
      "yaralama": 1571,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 135,
@@ -1231,7 +1323,9 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 5424,
      "yaralama": 1178,
-     "tk": 7
+     "tk": 7,
+     "bicak": null,
+     "canlandirilma": null
     },
     "ronnie": {
      "mac": 144,
@@ -1248,7 +1342,9 @@ window.WW_VERI = {
      "sl_mac": 24,
      "dakika": 5850,
      "yaralama": 993,
-     "tk": 7
+     "tk": 7,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 120,
@@ -1265,7 +1361,9 @@ window.WW_VERI = {
      "sl_mac": 13,
      "dakika": 5076,
      "yaralama": 1568,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 85,
@@ -1282,7 +1380,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 3192,
      "yaralama": 426,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 102,
@@ -1299,7 +1399,9 @@ window.WW_VERI = {
      "sl_mac": 26,
      "dakika": 4176,
      "yaralama": 462,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 128,
@@ -1316,7 +1418,9 @@ window.WW_VERI = {
      "sl_mac": 37,
      "dakika": 4980,
      "yaralama": 359,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 41,
@@ -1333,7 +1437,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1578,
      "yaralama": 368,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "kreuzz": {
      "mac": 55,
@@ -1350,7 +1456,9 @@ window.WW_VERI = {
      "sl_mac": 17,
      "dakika": 2190,
      "yaralama": 598,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 100,
@@ -1367,7 +1475,9 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 3348,
      "yaralama": 289,
-     "tk": 8
+     "tk": 8,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 30,
@@ -1384,7 +1494,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 1272,
      "yaralama": 220,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 43,
@@ -1401,7 +1513,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1434,
      "yaralama": 182,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 68,
@@ -1418,7 +1532,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1821,
      "yaralama": null,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 47,
@@ -1435,7 +1551,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1525,
      "yaralama": null,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 33,
@@ -1452,7 +1570,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1477,
      "yaralama": null,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 21,
@@ -1469,7 +1589,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 936,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "september": {
      "mac": 14,
@@ -1486,7 +1608,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 435,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -1503,7 +1627,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 169,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 3,
@@ -1520,7 +1646,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 135,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    },
    "anatolian": {
@@ -1539,7 +1667,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 188,
      "yaralama": 24,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 224,
@@ -1556,7 +1686,9 @@ window.WW_VERI = {
      "sl_mac": 119,
      "dakika": 7401,
      "yaralama": 1531,
-     "tk": 29
+     "tk": 29,
+     "bicak": null,
+     "canlandirilma": null
     },
     "diarrhea-cat": {
      "mac": 45,
@@ -1573,7 +1705,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 1258,
      "yaralama": 257,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 27,
@@ -1590,7 +1724,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 852,
      "yaralama": 87,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 61,
@@ -1607,7 +1743,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1803,
      "yaralama": 398,
-     "tk": 6
+     "tk": 6,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 66,
@@ -1624,7 +1762,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1821,
      "yaralama": 217,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 22,
@@ -1641,7 +1781,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 696,
      "yaralama": 222,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 18,
@@ -1658,7 +1800,9 @@ window.WW_VERI = {
      "sl_mac": 4,
      "dakika": 551,
      "yaralama": 97,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 3,
@@ -1675,7 +1819,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 58,
      "yaralama": 13,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 26,
@@ -1692,7 +1838,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 730,
      "yaralama": 115,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 415,
@@ -1709,7 +1857,9 @@ window.WW_VERI = {
      "sl_mac": 249,
      "dakika": 13252,
      "yaralama": 2541,
-     "tk": 124
+     "tk": 124,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 67,
@@ -1726,7 +1876,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1984,
      "yaralama": 259,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -1743,7 +1895,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 85,
      "yaralama": 7,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 6,
@@ -1760,7 +1914,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 154,
      "yaralama": 14,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 60,
@@ -1777,7 +1933,9 @@ window.WW_VERI = {
      "sl_mac": 20,
      "dakika": 1944,
      "yaralama": 255,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 8,
@@ -1794,7 +1952,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 133,
      "yaralama": 4,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 143,
@@ -1811,7 +1971,9 @@ window.WW_VERI = {
      "sl_mac": 82,
      "dakika": 4145,
      "yaralama": 329,
-     "tk": 11
+     "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 34,
@@ -1828,7 +1990,9 @@ window.WW_VERI = {
      "sl_mac": 16,
      "dakika": 1148,
      "yaralama": 87,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 98,
@@ -1845,7 +2009,9 @@ window.WW_VERI = {
      "sl_mac": 42,
      "dakika": 2685,
      "yaralama": 230,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -1867,7 +2033,9 @@ window.WW_VERI = {
      "sl_mac": 171,
      "dakika": 12864,
      "yaralama": 1964,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "es4t": {
      "mac": 317,
@@ -1884,7 +2052,9 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 13884,
      "yaralama": 2280,
-     "tk": 19
+     "tk": 19,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 183,
@@ -1901,7 +2071,9 @@ window.WW_VERI = {
      "sl_mac": 75,
      "dakika": 7104,
      "yaralama": 1282,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 272,
@@ -1918,7 +2090,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 10974,
      "yaralama": 1571,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 135,
@@ -1935,7 +2109,9 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 5424,
      "yaralama": 1178,
-     "tk": 7
+     "tk": 7,
+     "bicak": null,
+     "canlandirilma": null
     },
     "ronnie": {
      "mac": 146,
@@ -1952,7 +2128,9 @@ window.WW_VERI = {
      "sl_mac": 24,
      "dakika": 5886,
      "yaralama": 995,
-     "tk": 7
+     "tk": 7,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 120,
@@ -1969,7 +2147,9 @@ window.WW_VERI = {
      "sl_mac": 13,
      "dakika": 5076,
      "yaralama": 1568,
-     "tk": 12
+     "tk": 12,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 85,
@@ -1986,7 +2166,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 3192,
      "yaralama": 426,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 102,
@@ -2003,7 +2185,9 @@ window.WW_VERI = {
      "sl_mac": 26,
      "dakika": 4176,
      "yaralama": 462,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 135,
@@ -2020,7 +2204,9 @@ window.WW_VERI = {
      "sl_mac": 40,
      "dakika": 5286,
      "yaralama": 384,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 41,
@@ -2037,7 +2223,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1578,
      "yaralama": 368,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "kreuzz": {
      "mac": 55,
@@ -2054,7 +2242,9 @@ window.WW_VERI = {
      "sl_mac": 17,
      "dakika": 2190,
      "yaralama": 598,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 100,
@@ -2071,7 +2261,9 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 3348,
      "yaralama": 289,
-     "tk": 8
+     "tk": 8,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 30,
@@ -2088,7 +2280,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 1272,
      "yaralama": 220,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 47,
@@ -2105,7 +2299,9 @@ window.WW_VERI = {
      "sl_mac": 9,
      "dakika": 1584,
      "yaralama": 198,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 68,
@@ -2122,7 +2318,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1821,
      "yaralama": null,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 47,
@@ -2139,7 +2337,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1525,
      "yaralama": null,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 33,
@@ -2156,7 +2356,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1477,
      "yaralama": null,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 21,
@@ -2173,7 +2375,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 936,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "september": {
      "mac": 14,
@@ -2190,7 +2394,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 435,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -2207,7 +2413,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 169,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 3,
@@ -2224,7 +2432,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 135,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    },
    "anatolian": {
@@ -2243,7 +2453,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 188,
      "yaralama": 24,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 224,
@@ -2260,7 +2472,9 @@ window.WW_VERI = {
      "sl_mac": 119,
      "dakika": 7401,
      "yaralama": 1531,
-     "tk": 29
+     "tk": 29,
+     "bicak": null,
+     "canlandirilma": null
     },
     "diarrhea-cat": {
      "mac": 45,
@@ -2277,7 +2491,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 1258,
      "yaralama": 257,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 27,
@@ -2294,7 +2510,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 852,
      "yaralama": 87,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 61,
@@ -2311,7 +2529,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1803,
      "yaralama": 398,
-     "tk": 6
+     "tk": 6,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 66,
@@ -2328,7 +2548,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1821,
      "yaralama": 217,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 22,
@@ -2345,7 +2567,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 696,
      "yaralama": 222,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 18,
@@ -2362,7 +2586,9 @@ window.WW_VERI = {
      "sl_mac": 4,
      "dakika": 551,
      "yaralama": 97,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 3,
@@ -2379,7 +2605,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 58,
      "yaralama": 13,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 26,
@@ -2396,7 +2624,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 730,
      "yaralama": 115,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 417,
@@ -2413,7 +2643,9 @@ window.WW_VERI = {
      "sl_mac": 251,
      "dakika": 13302,
      "yaralama": 2546,
-     "tk": 124
+     "tk": 124,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 67,
@@ -2430,7 +2662,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1984,
      "yaralama": 259,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -2447,7 +2681,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 85,
      "yaralama": 7,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 6,
@@ -2464,7 +2700,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 154,
      "yaralama": 14,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 60,
@@ -2481,7 +2719,9 @@ window.WW_VERI = {
      "sl_mac": 20,
      "dakika": 1944,
      "yaralama": 255,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 8,
@@ -2498,7 +2738,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 133,
      "yaralama": 4,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 143,
@@ -2515,7 +2757,9 @@ window.WW_VERI = {
      "sl_mac": 82,
      "dakika": 4145,
      "yaralama": 329,
-     "tk": 11
+     "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 34,
@@ -2532,7 +2776,9 @@ window.WW_VERI = {
      "sl_mac": 16,
      "dakika": 1148,
      "yaralama": 87,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 98,
@@ -2549,7 +2795,9 @@ window.WW_VERI = {
      "sl_mac": 42,
      "dakika": 2685,
      "yaralama": 230,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -2557,21 +2805,24 @@ window.WW_VERI = {
    "tarih": "2026-12-03",
    "harp": {
     "diarrhea-cat": {
-     "mac": 322,
-     "galibiyet": 220.89,
-     "kill": 1580,
-     "olum": 499,
-     "kill_p": 1506,
+     "mac": 324,
+     "galibiyet": 222.59,
+     "kill": 1586,
+     "olum": 501,
+     "kill_p": 1512,
      "kill_m": 74,
-     "olum_p": 418,
+     "olum_p": 420,
      "olum_m": 81,
      "revive": 503,
      "arac": 9,
-     "sl": 117,
-     "sl_mac": 171,
-     "dakika": 12864,
-     "yaralama": 1964,
-     "tk": 14
+     "sl": 118,
+     "sl_mac": 172,
+     "dakika": 12918,
+     "yaralama": 1970,
+     "tk": 14,
+     "bicak": 13,
+     "canlandirilma": 323,
+     "seri": 31
     },
     "es4t": {
      "mac": 320,
@@ -2588,7 +2839,10 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 14046,
      "yaralama": 2319,
-     "tk": 19
+     "tk": 19,
+     "bicak": 149,
+     "canlandirilma": 264,
+     "seri": 63
     },
     "foro": {
      "mac": 183,
@@ -2605,24 +2859,30 @@ window.WW_VERI = {
      "sl_mac": 75,
      "dakika": 7104,
      "yaralama": 1282,
-     "tk": 12
+     "tk": 12,
+     "bicak": 7,
+     "canlandirilma": 238,
+     "seri": 33
     },
     "thecaptain": {
-     "mac": 272,
-     "galibiyet": 195.02,
-     "kill": 1244,
-     "olum": 456,
-     "kill_p": 867,
+     "mac": 275,
+     "galibiyet": 197.45,
+     "kill": 1250,
+     "olum": 459,
+     "kill_p": 873,
      "kill_m": 377,
-     "olum_p": 388,
+     "olum_p": 391,
      "olum_m": 68,
-     "revive": 314,
+     "revive": 315,
      "arac": 53,
      "sl": 4,
      "sl_mac": 5,
-     "dakika": 10974,
-     "yaralama": 1571,
-     "tk": 12
+     "dakika": 11058,
+     "yaralama": 1579,
+     "tk": 12,
+     "bicak": 5,
+     "canlandirilma": 313,
+     "seri": 31
     },
     "mactavish": {
      "mac": 135,
@@ -2639,7 +2899,10 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 5424,
      "yaralama": 1178,
-     "tk": 7
+     "tk": 7,
+     "bicak": 3,
+     "canlandirilma": 133,
+     "seri": 48
     },
     "ronnie": {
      "mac": 147,
@@ -2656,7 +2919,10 @@ window.WW_VERI = {
      "sl_mac": 24,
      "dakika": 5892,
      "yaralama": 995,
-     "tk": 7
+     "tk": 7,
+     "bicak": 4,
+     "canlandirilma": 176,
+     "seri": 31
     },
     "we1sent": {
      "mac": 120,
@@ -2673,7 +2939,10 @@ window.WW_VERI = {
      "sl_mac": 13,
      "dakika": 5076,
      "yaralama": 1568,
-     "tk": 12
+     "tk": 12,
+     "bicak": 8,
+     "canlandirilma": 116,
+     "seri": 65
     },
     "canox": {
      "mac": 85,
@@ -2690,7 +2959,10 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 3192,
      "yaralama": 426,
-     "tk": 5
+     "tk": 5,
+     "bicak": 4,
+     "canlandirilma": 146,
+     "seri": 15
     },
     "miral": {
      "mac": 102,
@@ -2707,7 +2979,10 @@ window.WW_VERI = {
      "sl_mac": 26,
      "dakika": 4176,
      "yaralama": 462,
-     "tk": 2
+     "tk": 2,
+     "bicak": 1,
+     "canlandirilma": 114,
+     "seri": 12
     },
     "nesquik": {
      "mac": 135,
@@ -2724,7 +2999,10 @@ window.WW_VERI = {
      "sl_mac": 40,
      "dakika": 5286,
      "yaralama": 384,
-     "tk": 2
+     "tk": 2,
+     "bicak": 3,
+     "canlandirilma": 169,
+     "seri": 9
     },
     "peal-harmony": {
      "mac": 41,
@@ -2741,7 +3019,10 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1578,
      "yaralama": 368,
-     "tk": 3
+     "tk": 3,
+     "bicak": 0,
+     "canlandirilma": 60,
+     "seri": 29
     },
     "kreuzz": {
      "mac": 55,
@@ -2758,7 +3039,10 @@ window.WW_VERI = {
      "sl_mac": 17,
      "dakika": 2190,
      "yaralama": 598,
-     "tk": 3
+     "tk": 3,
+     "bicak": 1,
+     "canlandirilma": 47,
+     "seri": 39
     },
     "berkj": {
      "mac": 100,
@@ -2775,24 +3059,30 @@ window.WW_VERI = {
      "sl_mac": 3,
      "dakika": 3348,
      "yaralama": 289,
-     "tk": 8
+     "tk": 8,
+     "bicak": 0,
+     "canlandirilma": 103,
+     "seri": 17
     },
     "bbm": {
-     "mac": 52,
-     "galibiyet": 41.6,
-     "kill": 199,
-     "olum": 145,
-     "kill_p": 156,
+     "mac": 53,
+     "galibiyet": 42.4,
+     "kill": 202,
+     "olum": 148,
+     "kill_p": 159,
      "kill_m": 43,
-     "olum_p": 130,
+     "olum_p": 133,
      "olum_m": 15,
      "revive": 14,
      "arac": null,
      "sl": null,
      "sl_mac": 10,
-     "dakika": 1794,
-     "yaralama": 257,
-     "tk": 1
+     "dakika": 1832,
+     "yaralama": 262,
+     "tk": 1,
+     "bicak": 1,
+     "canlandirilma": 33,
+     "seri": 25
     },
     "the-pro": {
      "mac": 30,
@@ -2809,7 +3099,10 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 1272,
      "yaralama": 220,
-     "tk": 1
+     "tk": 1,
+     "bicak": 2,
+     "canlandirilma": 37,
+     "seri": 40
     },
     "erenkrkc": {
      "mac": 68,
@@ -2826,7 +3119,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1821,
      "yaralama": null,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 47,
@@ -2843,7 +3138,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1525,
      "yaralama": null,
-     "tk": 1
+     "tk": 1,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 33,
@@ -2860,7 +3157,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 1477,
      "yaralama": null,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 21,
@@ -2877,7 +3176,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 936,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "september": {
      "mac": 14,
@@ -2894,7 +3195,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 435,
      "yaralama": null,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -2911,7 +3214,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 169,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 3,
@@ -2928,7 +3233,9 @@ window.WW_VERI = {
      "sl_mac": null,
      "dakika": 135,
      "yaralama": null,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    },
    "anatolian": {
@@ -2947,7 +3254,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 188,
      "yaralama": 24,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "foro": {
      "mac": 224,
@@ -2964,7 +3273,9 @@ window.WW_VERI = {
      "sl_mac": 119,
      "dakika": 7401,
      "yaralama": 1531,
-     "tk": 29
+     "tk": 29,
+     "bicak": null,
+     "canlandirilma": null
     },
     "diarrhea-cat": {
      "mac": 45,
@@ -2981,7 +3292,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 1258,
      "yaralama": 257,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "tekfora": {
      "mac": 27,
@@ -2998,7 +3311,9 @@ window.WW_VERI = {
      "sl_mac": 5,
      "dakika": 852,
      "yaralama": 87,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "mactavish": {
      "mac": 61,
@@ -3015,7 +3330,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1803,
      "yaralama": 398,
-     "tk": 6
+     "tk": 6,
+     "bicak": null,
+     "canlandirilma": null
     },
     "berkj": {
      "mac": 66,
@@ -3032,7 +3349,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 1821,
      "yaralama": 217,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "peal-harmony": {
      "mac": 22,
@@ -3049,7 +3368,9 @@ window.WW_VERI = {
      "sl_mac": 6,
      "dakika": 696,
      "yaralama": 222,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "the-pro": {
      "mac": 18,
@@ -3066,7 +3387,9 @@ window.WW_VERI = {
      "sl_mac": 4,
      "dakika": 551,
      "yaralama": 97,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "we1sent": {
      "mac": 3,
@@ -3083,7 +3406,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 58,
      "yaralama": 13,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "thecaptain": {
      "mac": 26,
@@ -3100,7 +3425,9 @@ window.WW_VERI = {
      "sl_mac": 8,
      "dakika": 730,
      "yaralama": 115,
-     "tk": 2
+     "tk": 2,
+     "bicak": null,
+     "canlandirilma": null
     },
     "bbm": {
      "mac": 417,
@@ -3117,7 +3444,9 @@ window.WW_VERI = {
      "sl_mac": 251,
      "dakika": 13302,
      "yaralama": 2546,
-     "tk": 124
+     "tk": 124,
+     "bicak": null,
+     "canlandirilma": null
     },
     "lore": {
      "mac": 67,
@@ -3134,7 +3463,9 @@ window.WW_VERI = {
      "sl_mac": 7,
      "dakika": 1984,
      "yaralama": 259,
-     "tk": 5
+     "tk": 5,
+     "bicak": null,
+     "canlandirilma": null
     },
     "teraphine": {
      "mac": 4,
@@ -3151,7 +3482,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 85,
      "yaralama": 7,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "canox": {
      "mac": 6,
@@ -3168,7 +3501,9 @@ window.WW_VERI = {
      "sl_mac": 0,
      "dakika": 154,
      "yaralama": 14,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "miral": {
      "mac": 60,
@@ -3185,7 +3520,9 @@ window.WW_VERI = {
      "sl_mac": 20,
      "dakika": 1944,
      "yaralama": 255,
-     "tk": 4
+     "tk": 4,
+     "bicak": null,
+     "canlandirilma": null
     },
     "anatolianwolf": {
      "mac": 8,
@@ -3202,7 +3539,9 @@ window.WW_VERI = {
      "sl_mac": 1,
      "dakika": 133,
      "yaralama": 4,
-     "tk": 0
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     },
     "arch-guardiann": {
      "mac": 34,
@@ -3219,7 +3558,9 @@ window.WW_VERI = {
      "sl_mac": 16,
      "dakika": 1148,
      "yaralama": 87,
-     "tk": 14
+     "tk": 14,
+     "bicak": null,
+     "canlandirilma": null
     },
     "erenkrkc": {
      "mac": 98,
@@ -3236,7 +3577,9 @@ window.WW_VERI = {
      "sl_mac": 42,
      "dakika": 2685,
      "yaralama": 230,
-     "tk": 3
+     "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
     },
     "nesquik": {
      "mac": 143,
@@ -3253,7 +3596,9 @@ window.WW_VERI = {
      "sl_mac": 82,
      "dakika": 4145,
      "yaralama": 329,
-     "tk": 11
+     "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   }
@@ -3729,6 +4074,26 @@ window.WW_VERI = {
     }
    ],
    "diarrhea-cat": [
+    {
+     "t": "2026-12-03",
+     "s": null,
+     "h": "Fallujah",
+     "m": "RAAS",
+     "taraf": null,
+     "r": null,
+     "k": 0,
+     "o": 1
+    },
+    {
+     "t": "2026-12-03",
+     "s": null,
+     "h": "Manicouagan",
+     "m": "RAAS",
+     "taraf": "RGF",
+     "r": "G",
+     "k": 6,
+     "o": 2
+    },
     {
      "t": "2026-11-29",
      "s": null,
@@ -4342,6 +4707,36 @@ window.WW_VERI = {
    ],
    "thecaptain": [
     {
+     "t": "2026-12-03",
+     "s": null,
+     "h": "Fallujah",
+     "m": "RAAS",
+     "taraf": null,
+     "r": null,
+     "k": 0,
+     "o": 1
+    },
+    {
+     "t": "2026-12-03",
+     "s": null,
+     "h": "Manicouagan",
+     "m": "RAAS",
+     "taraf": "RGF",
+     "r": "G",
+     "k": 6,
+     "o": 2
+    },
+    {
+     "t": "2026-12-03",
+     "s": null,
+     "h": "Mutaha",
+     "m": "RAAS",
+     "taraf": null,
+     "r": null,
+     "k": 0,
+     "o": 1
+    },
+    {
      "t": "2026-11-29",
      "s": null,
      "h": "Gorodok",
@@ -4819,6 +5214,16 @@ window.WW_VERI = {
     }
    ],
    "bbm": [
+    {
+     "t": "2026-12-03",
+     "s": null,
+     "h": "Mutaha",
+     "m": "RAAS",
+     "taraf": null,
+     "r": null,
+     "k": 3,
+     "o": 3
+    },
     {
      "t": "2026-12-03",
      "s": null,

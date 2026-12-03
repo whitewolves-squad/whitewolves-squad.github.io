@@ -789,6 +789,10 @@
     const mb = (x) => `${say(x / o.mac, 1)} / ${t("u_mac")}`;
     // alan hiçbir kaynakta bilinmiyorsa "maç başına" satırı da yazılmaz
     const mbB = (alan) => (hepsiBilinmez(o, [alan]) ? "" : mb(o[alan]));
+    // yalnız HARP profilinde olan alanlar (bıçak, alınan canlandırma; Furkan 2026-12-03): maç başı HARP maçına bölünür
+    const mbH = (alan) => (hepsiBilinmez(o, [alan]) || !parca.harp.aktif || !parca.harp.mac ? "" : `${say(o[alan] / parca.harp.mac, 2)} / ${t("u_mac")}`);
+    // en yüksek seri bir rekor, toplanmaz: en son ölçümdeki HARP profilinden
+    const seri = ((SON.harp || {})[id] || {}).seri;
     // [etiket, gerekli alanlar, biçim]: alan bilinmiyorsa "–"
     const satirlar = [
       ["s_mac", ["mac"], (r) => say(r.mac)], ["s_sure", ["dakika"], (r) => `${say(r.saat)} ${t("u_saat")}`],
@@ -796,6 +800,7 @@
       ["s_olum", ["olum"], (r) => say(r.olum)], ["s_olum_p", ["olum_p"], (r) => say(r.olum_p)], ["s_olum_m", ["olum_m"], (r) => say(r.olum_m)],
       ["s_kd", ["kill", "olum"], (r) => say(r.kd, 2)], ["s_kd_p", ["kill_p", "olum_p"], (r) => say(r.kd_p, 2)], ["s_kd_m", ["kill_m", "olum_m"], (r) => say(r.kd_m, 2)],
       ["s_yaralama", ["yaralama"], (r) => say(r.yaralama)], ["s_revive", ["revive"], (r) => say(r.revive)], ["l_arac", ["arac"], (r) => say(r.arac)],
+      ["s_bicak", ["bicak"], (r) => say(r.bicak)], ["s_alinan", ["canlandirilma"], (r) => say(r.canlandirilma)],
       ["s_sl_mac", ["sl_mac"], (r) => say(r.sl_mac)],
       ["s_sl_orani", ["sl_mac"], (r) => (r.slo_payda ? yuzde(r.sl_orani * 100) : "–")],
       ["s_galibiyet", ["mac"], (r) => yuzde(r.oran * 100)], ["s_tk", ["tk"], (r) => say(r.tk)],
@@ -831,6 +836,10 @@
             ${kutu(t("s_sl_orani"), o.slo_payda ? yuzde(o.sl_orani * 100) : "–", o.slo_payda ? t("u_sl_orani", { a: say(o.slo_pay), b: say(o.slo_payda) }) : "")}
             ${kutu(t("s_yaralama"), isaretli(o, ["yaralama"], say(o.yaralama)), mbB("yaralama"), "genis")}
             ${kutu(t("s_tk"), isaretli(o, ["tk"], say(o.tk)), mbB("tk"), "genis")}
+            ${kutu(t("s_bicak"), isaretli(o, ["bicak"], say(o.bicak)), mbH("bicak"))}
+            ${kutu(t("s_alinan"), isaretli(o, ["canlandirilma"], say(o.canlandirilma)), mbH("canlandirilma"))}
+            ${kutu(t("s_seri"), seri == null ? "–" : say(seri), seri == null ? "" : t("u_seri"))}
+            ${kutu(t("s_kpm"), isaretli(o, ["kill", "dakika"], o.dakika ? say(o.kill / o.dakika, 2) : "–"))}
           </div>
           <p class="kapsam" style="margin:0">${t("d_not", { k: KAYNAKLAR.filter((k) => parca[k].aktif).map((k) => kac(kaynakAdi(k))).join(" + "), t: tarihYaz(SON.tarih) })}</p>`
           : `<div class="panel"><p class="bos">${t("yok")}</p></div>`}
