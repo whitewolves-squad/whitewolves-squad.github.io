@@ -4095,7 +4095,7 @@ window.WW_VERI = {
      "sl_mac": 119,
      "dakika": 7596,
      "yaralama": 1561,
-     "tk": 32,
+     "tk": 29,
      "bicak": null,
      "canlandirilma": null
     },
@@ -4903,7 +4903,7 @@ window.WW_VERI = {
      "sl_mac": 121,
      "dakika": 7784,
      "yaralama": 1601,
-     "tk": 32,
+     "tk": 29,
      "bicak": null,
      "canlandirilma": null
     },
