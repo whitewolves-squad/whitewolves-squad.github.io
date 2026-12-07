@@ -86,6 +86,8 @@ button, input, select { font: inherit; }
 /* ---------- genel bloklar ---------- */
 main { max-width: 1200px; margin: 0 auto; padding: 20px 16px 40px; outline: none; }
 .bolum { margin: 0 0 34px; }
+/* Akademi (taslak): Squad rehberi kendi sayfasıyla çerçeve içinde, sitenin kodundan bağımsız */
+.akademi-cerceve { display: block; width: 100%; height: calc(100vh - 150px); min-height: 560px; border: 2px solid var(--altin-koyu); border-radius: var(--yuvarlak); background: #1A1A1A; }
 .bolum-baslik {
   font-family: var(--baslik); font-weight: 400; font-size: clamp(30px, 5vw, 46px);
   text-transform: uppercase; letter-spacing: 1.5px; margin: 0 0 14px; line-height: 1.05;

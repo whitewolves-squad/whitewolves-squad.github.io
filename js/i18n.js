@@ -2,7 +2,7 @@
 window.WW_METIN = {
   tr: {
     m_ana: "Ana Sayfa", m_siralama: "Sıralama", m_oyuncular: "Oyuncular", m_kafa: "Kafa Kafaya",
-    m_madalyalar: "Madalyalar", m_arsiv: "Arşiv",
+    m_madalyalar: "Madalyalar", m_arsiv: "Arşiv", m_akademi: "Akademi",
     aria_marka: "WhiteWolves ana sayfa", aria_dil: "Dil", aria_menu: "Bölümler",
     ornek: "ÖRNEK VERİ: Buradaki sayılar gerçek değil. Gerçek maç verileri eklenince bu uyarı kalkar.",
     alt_not: "Veri: HARP (herkese açık sayfalar ve klan paneli) ve Anatolian sunucularının istatistikleri · son ölçüm {t}",
@@ -77,7 +77,7 @@ window.WW_METIN = {
   },
   en: {
     m_ana: "Home", m_siralama: "Rankings", m_oyuncular: "Players", m_kafa: "Head-to-Head",
-    m_madalyalar: "Medals", m_arsiv: "Archive",
+    m_madalyalar: "Medals", m_arsiv: "Archive", m_akademi: "Academy",
     aria_marka: "WhiteWolves home", aria_dil: "Language", aria_menu: "Sections",
     ornek: "SAMPLE DATA: These numbers are not real. This notice disappears once real match data is added.",
     alt_not: "Data: stats of the HARP (public pages and clan panel) and Anatolian servers · last snapshot {t}",

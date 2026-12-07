@@ -1027,6 +1027,17 @@
     ipucuBagla(icerik);
   }
 
+  /* ---------- Akademi (Squad rehberi, taslak) ----------
+     Furkan, 2026-12-07: tam düzenlenince yayınlanacak. O güne kadar sekme yalnız yerelde (localhost ya da dosyadan
+     açılınca) görünür; site/akademi/ klasörünü betikler/yayinla.py → TASLAK yayına göndermez. Yayın günü:
+     AKADEMI_YAYINDA = true ve TASLAK'tan "akademi"yi çıkar. */
+  const AKADEMI_YAYINDA = false;
+  const AKADEMI = AKADEMI_YAYINDA || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  function sayfaAkademi() {
+    icerik.innerHTML = `<section class="bolum akademi"><iframe class="akademi-cerceve" src="akademi/index.html" title="${kac(t("m_akademi"))}"></iframe></section>`;
+  }
+  if (AKADEMI) document.querySelector('.menu a[data-sayfa="akademi"]').hidden = false;
+
   /* ---------- yönlendirme ---------- */
   function ciz() {
     ipucuGizle();
@@ -1034,6 +1045,7 @@
     const sayfalar = {
       ana: sayfaAna, siralama: sayfaSiralama, oyuncular: sayfaOyuncular, oyuncu: () => sayfaOyuncu(x),
       kafa: () => sayfaKafa(x, y), madalyalar: sayfaMadalyalar, arsiv: () => sayfaArsiv(x),
+      ...(AKADEMI ? { akademi: sayfaAkademi } : {}),
     };
     let anahtar = sayfa || "ana";
     if (!sayfalar[anahtar]) {
