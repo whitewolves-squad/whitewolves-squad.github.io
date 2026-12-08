@@ -227,7 +227,8 @@
   const odulTemelAdi = (md) => md["odul_" + dil] || md.odul_tr || madalyaAdi(md);
   const minSart = (md, carpan = 1) => {
     const m = md.min || (md.min_mac ? { alan: "mac", deger: md.min_mac } : null);
-    return md.tur === "oran" && m ? { alan: m.alan, deger: Math.ceil(m.deger * carpan) } : null;
+    // sabit: true olan şart aylık yarışta küçülmez (En çok TK: her dönemde en az 10 TK, Furkan 2026-12-08)
+    return md.tur === "oran" && m ? { alan: m.alan, deger: m.sabit ? m.deger : Math.ceil(m.deger * carpan) } : null;
   };
   const sartYazisi = (md, carpan = 1) => {
     const s = minSart(md, carpan);
@@ -251,7 +252,7 @@
       md, sartli: sartli.length,
       kazanan: aday.filter((o) => o[md.alan] === en),
       // her kategoride ilk üç sıra ödül alır; eşikli kategoride (esik) sayı sınırı yok, eşiğe ulaşan herkes alır
-      // (En çok TK: maç başına 0,20 TK ve üzeri olan herkes Bumerang Kurşun alır, Furkan 2026-12-02); tek: true yalnız görselin tek sürümlü olduğunu söyler
+      // (En çok TK: dönemde en az 10 TK atmış ve maç başına 0,20 TK ve üzeri olan herkes Bumerang Kurşun alır, Furkan 2026-12-02 ve 2026-12-08); tek: true yalnız görselin tek sürümlü olduğunu söyler
       ilkUc: aday.filter((o) => md.esik != null || sira(o) <= 3).map((o) => ({ o, sira: sira(o) })),
     };
   }

@@ -44,7 +44,7 @@ window.WW_METIN = {
     karisik: "Üyeler bu maçta karşı takımlardaydı",
     kk_bos: "Kıyaslamak için bu kaynakta en az iki kurdun verisi gerekiyor.", mac_yok: "Kayıtlı maç yok.",
     mvp_ek: "performans {p} + süreklilik {s} + SL {l}",
-    min_sart_mac: "en az {n} maç", min_sart_kill_m: "en az {n} mekanize öldürme", min_sart_slo_payda: "en az {n} maç", esik_tk_mac: "maç başına {n} TK ve üzeri",
+    min_sart_mac: "en az {n} maç", min_sart_kill_m: "en az {n} mekanize öldürme", min_sart_slo_payda: "en az {n} maç", min_sart_tk: "en az {n} TK", esik_tk_mac: "maç başına {n} TK ve üzeri",
     d_kaynak: "Kaynaklara göre", d_son: "Son maçları", d_profil: "{k} profili ↗", d_daha: "Daha fazla göster ({n})", d_bosluk: "Bu aralıkta kaydedilmemiş maçlar olabilir",
     yok: "Bu kurt iki sunucunun istatistiklerinde de bulunamadı. Oyun içi adı ya da EOS kimliği eklenince verisi buraya gelir.",
     // kartlar
@@ -116,7 +116,7 @@ window.WW_METIN = {
     karisik: "Members were on opposite teams in this match",
     kk_bos: "At least two wolves need data in this source to compare.", mac_yok: "No recorded matches.",
     mvp_ek: "performance {p} + consistency {s} + SL {l}",
-    min_sart_mac: "min. {n} matches", min_sart_kill_m: "min. {n} vehicle kills", min_sart_slo_payda: "min. {n} matches", esik_tk_mac: "{n} TK or more per match",
+    min_sart_mac: "min. {n} matches", min_sart_kill_m: "min. {n} vehicle kills", min_sart_slo_payda: "min. {n} matches", min_sart_tk: "min. {n} teamkills", esik_tk_mac: "{n} TK or more per match",
     d_kaynak: "By source", d_son: "Latest matches", d_profil: "{k} profile ↗", d_daha: "Show more ({n})", d_bosluk: "Some matches in this gap may not have been recorded",
     yok: "This wolf was not found in either server's stats. Data appears here once the in-game name or EOS ID is added.",
     kart_indir: "Download MVP card", kart_hazirlaniyor: "Preparing…", kart_hata: "Could not create the card",

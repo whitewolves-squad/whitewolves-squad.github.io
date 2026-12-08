@@ -143,6 +143,11 @@ window.WW_VERI = {
    "tur": "oran",
    "tek": true,
    "esik": 0.2,
+   "min": {
+    "alan": "tk",
+    "deger": 10,
+    "sabit": true
+   },
    "tr": "En çok TK",
    "en": "Most teamkills",
    "gorsel": "geri-donen-kursun",
