@@ -107,8 +107,11 @@
   /* MVP = performans + süreklilik + SL.
      Performans: maç başı ağırlıklı puan; az oynayanın puanı dönemin klan ortalamasına çekilir
      (çekme payı = aktif üyelerin ortanca maç sayısının yarısı). Süreklilik: oynanan saat × P.saat.
-     SL: SL olarak oynanan maç × P.sl (Furkan, 2026-12-02 20:06: 0,05; saat 0,10); SL maçı bilinmeyen kaynak katkı vermez. */
-  function liste(bit, bas, sec) {
+     SL: SL olarak oynanan maç × P.sl (Furkan, 2026-12-02 20:06: 0,05; saat 0,10); SL maçı bilinmeyen kaynak katkı vermez.
+     Aylık yarışta (tur "ay") ay_puan'daki katsayı geçerli: SL 0,5 (Furkan, 2026-12-11); Kuruluş, mevsim ve tüm zamanlar P.sl. */
+  function liste(bit, bas, sec, tur) {
+    const AP = (tur === "ay" && V.ay_puan) || {};
+    const slK = AP.sl != null ? AP.sl : P.sl || 0;
     const l = V.oyuncular.map((o) => kayit(bit, bas, o.id, sec));
     const aktif = l.filter((o) => o.aktif);
     const topMac = aktif.reduce((t0, o) => t0 + o.mac, 0);
@@ -119,7 +122,7 @@
     for (const o of l) {
       o.performans = o.aktif ? (o.puan + C * ort) / (o.mac + C) : 0;
       o.sureklilik = o.aktif ? o.saat * (P.saat || 0) : 0;
-      o.liderlik = o.aktif ? o.slo_pay * (P.sl || 0) : 0;
+      o.liderlik = o.aktif ? o.slo_pay * slK : 0;
       o.mvp = o.performans + o.sureklilik + o.liderlik;
     }
     return l.sort((a, b) => b.aktif - a.aktif || b.mvp - a.mvp || b.kill - a.kill);
@@ -259,7 +262,7 @@
   /* dönemin sonucu: biten dönemde kesin, süren dönemde son ölçüme kadar; veri yoksa null */
   function donemSonucu(d) {
     if (!veriVar(d)) return null;
-    const l = liste(donemBitO(d), d.basO, "hepsi");
+    const l = liste(donemBitO(d), d.basO, "hepsi", d.tur);
     const aktif = l.filter((o) => o.aktif);
     // "baslangic" (YYYY-AA-GG) olan kategori o tarihten önce başlayan dönemlerde (Kuruluş dahil) verilmez (bıçak: 2026-12-01)
     const gecerli = MADALYALAR.filter((md) => !md.baslangic || (d.bas && d.bas >= md.baslangic));
@@ -439,7 +442,7 @@
     if (!veriVar(d)) {
       return { d, l: null, etiket: donemAdi(d), bos: d.basO ? t("donem_bos", { d: donemAdi(d), t: tarihYaz(d.basO.tarih) }) : t("donem_olcumsuz") };
     }
-    return { d, l: liste(donemBitO(d), d.basO, sec), carpan: minCarpan(d), etiket: `${donemAdi(d)} · ${donemAraligi(d)}${d.bitO ? "" : " · " + t("suruyor")}` };
+    return { d, l: liste(donemBitO(d), d.basO, sec, d.tur), carpan: minCarpan(d), etiket: `${donemAdi(d)} · ${donemAraligi(d)}${d.bitO ? "" : " · " + t("suruyor")}` };
   }
   function kaynakBagla(kok) {
     kok.querySelectorAll("[data-kaynak]").forEach((b) => b.addEventListener("click", () => {

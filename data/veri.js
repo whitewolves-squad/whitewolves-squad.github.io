@@ -258,6 +258,9 @@ window.WW_VERI = {
   "en": "Founding Era"
  },
  "ay_min_carpan": 0.5,
+ "ay_puan": {
+  "sl": 0.5
+ },
  "alanlar": [
   "mac",
   "galibiyet",
