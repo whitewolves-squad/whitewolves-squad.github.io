@@ -1032,24 +1032,133 @@
   }
 
   /* ---------- Akademi (Squad rehberi, taslak) ----------
-     Furkan, 2026-12-07: tam düzenlenince yayınlanacak. O güne kadar sekme yalnız yerelde (localhost ya da dosyadan
-     açılınca) görünür; site/akademi/ klasörünü betikler/yayinla.py → TASLAK yayına göndermez. Yayın günü:
-     AKADEMI_YAYINDA = true ve TASLAK'tan "akademi"yi çıkar. */
+     Furkan, 2026-12-07: tam düzenlenince yayınlanacak; 2026-12-11: çerçevesiz, sitenin tasarımıyla (tasarım belgesi:
+     Foro → WhiteWolves Klan Afişi → Akademi Tasarımı). O güne kadar sekme yalnız yerelde (localhost ya da dosyadan
+     açılınca) görünür. İçerik site/akademi/ altında (TASLAK klasörü, yayına gitmez) ve yalnız Akademi açılınca yüklenir:
+     icerik.js (konular, betikler/akademi_cevir.py üretir), arac-veri.js (rehberin araç verisi, aynı betik) ve araclar.js
+     (manga rehberi, alaylar, silahlar, balistik, zırh, hesap araçları). Adres #akademi/<grup>/<konu>[/<parça>]; parça
+     aracın seçimi (ör. manga rehberinde fraksiyon). Yayın günü: AKADEMI_YAYINDA = true ve TASLAK'tan "akademi"yi çıkar. */
   const AKADEMI_YAYINDA = false;
   const AKADEMI = AKADEMI_YAYINDA || ["localhost", "127.0.0.1", ""].includes(location.hostname);
-  function sayfaAkademi() {
-    icerik.innerHTML = `<section class="bolum akademi"><iframe class="akademi-cerceve" src="akademi/index.html" title="${kac(t("m_akademi"))}"></iframe></section>`;
+  let akademiDurum = "yok"; // yok | yukleniyor | hazir | hata
+  let akademiSonKonu = null;
+  // bozuk yüzde kodlamalı adres (ör. "#akademi/%E0") URIError fırlatmasın: çözülemeyen adres olduğu gibi kullanılır
+  const adresCoz = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  const aktifSayfa = () => adresCoz(location.hash.slice(1)).split("/")[0] || "ana";
+  function akademiYukle() {
+    if (akademiDurum !== "yok") return;
+    akademiDurum = "yukleniyor";
+    // yayında app.js'in sürüm damgası, yerelde her açılışta taze dosya (önbellekten eski içerik gelmesin)
+    const app = document.querySelector('script[src*="js/app.js"]');
+    const v = AKADEMI_YAYINDA && app ? (app.src.match(/[?&]v=([^&]+)/) || [])[1] || "" : String(Date.now());
+    // üç dosya birbirinden bağımsız yüklenir; araç dosyaları yüklenemezse yazı konuları yine açılır, araç konusu uyarı gösterir
+    const yukle = (ad) => new Promise((bitti) => {
+      const s = document.createElement("script");
+      s.src = `akademi/${ad}?v=${v}`;
+      s.onload = () => bitti(true);
+      s.onerror = () => bitti(false);
+      document.head.appendChild(s);
+    });
+    Promise.all(["icerik.js", "arac-veri.js", "araclar.js"].map(yukle)).then(() => {
+      akademiDurum = akademiGecerli(window.WW_AKADEMI) ? "hazir" : "hata";
+      if (aktifSayfa() === "akademi") ciz();
+    });
+  }
+  // içerik dosyası beklenen biçimde mi: bozuk dosya sayfayı çökertmesin, boş durum görünsün
+  const metinMi = (x) => typeof x === "string";
+  const akademiGecerli = (A) => !!A && Array.isArray(A.gruplar) && !!A.konular && typeof A.konular === "object"
+    && A.gruplar.every((g) => g && metinMi(g.id) && metinMi(g.tr) && metinMi(g.en) && Array.isArray(g.konular))
+    && Object.values(A.konular).every((k) => k && k.tr && metinMi(k.tr.baslik) && k.en && metinMi(k.en.baslik)
+      && (metinMi(k.arac) || (metinMi(k.tr.html) && (k.en.html === null || metinMi(k.en.html)))));
+  // araç konusu hazır mı: araclar.js yüklü ve aracın kendi verisi var (manga icerik.js'ten, ötekiler arac-veri.js'ten)
+  const aracHazir = (ad, A) => !!window.WW_AKADEMI_ARAC && !!window.WW_AKADEMI_ARAC[ad]
+    && typeof window.WW_AKADEMI_ARAC[ad].ciz === "function"
+    && (ad === "manga" ? Array.isArray(A.manga) && A.manga.length > 0 : !!window.WW_AKADEMI_VERI);
+  function sayfaAkademi(grupId, konuId, parca) {
+    const baslik = `<h1 class="bolum-baslik">${t("m_akademi")}</h1>`;
+    const bos = () => { icerik.innerHTML = `<section class="bolum">${baslik}<p class="bos panel">${t("akademi_yok")}</p></section>`; };
+    if (akademiDurum === "yok" || akademiDurum === "yukleniyor") {
+      akademiYukle();
+      icerik.innerHTML = `<section class="bolum">${baslik}</section>`;
+      return;
+    }
+    if (akademiDurum !== "hazir") { bos(); return; }
+    // çizim hatası yalnız bu açılışı etkiler; durum "hazir" kalır, başka konu açılabilir
+    try {
+      if (!akademiCiz(baslik, grupId, konuId, parca)) bos();
+    } catch (e) {
+      bos();
+    }
+  }
+  function akademiCiz(baslik, grupId, konuId, parca) {
+    const A = window.WW_AKADEMI;
+    const dolu = (g) => g.konular.some((k) => A.konular[k]);
+    const ilk = A.gruplar.find(dolu);
+    if (!ilk) return false;
+    // bilinmeyen grup ya da konu: ilk dolu grubun ilk konusu; adres düzeltilir
+    const g = A.gruplar.find((x) => x.id === grupId && dolu(x)) || ilk;
+    const konular = g.konular.filter((k) => A.konular[k]);
+    const k = konular.includes(konuId) ? konuId : konular[0];
+    let dogru = `#akademi/${g.id}/${k}`;
+    const dilde = (o) => (dil === "en" ? o.en : o.tr);
+    const K = A.konular[k];
+    const enMetin = !K.arac && dil === "en" && K.en.html;
+    icerik.innerHTML = `
+      <section class="bolum">${baslik}
+        <nav class="arsiv-sec akademi-gruplar" aria-label="${kac(t("m_akademi"))}">${A.gruplar.map((x) => (dolu(x)
+          ? `<a href="#akademi/${encodeURIComponent(x.id)}"${x === g ? ' class="secili" aria-current="page"' : ""}>${kac(dilde(x))}</a>`
+          : `<span class="pasif" aria-disabled="true">${kac(dilde(x))}</span>`)).join("")}</nav>
+      </section>
+      <section class="bolum akademi-duzen">
+        <nav class="akademi-konular" aria-label="${kac(dilde(g))}">${konular.map((x) =>
+          `<a href="#akademi/${encodeURIComponent(g.id)}/${encodeURIComponent(x)}"${x === k ? ' class="secili" aria-current="page"' : ""}>${kac(dilde(A.konular[x]).baslik)}</a>`).join("")}</nav>
+        <article class="panel akademi-konu" lang="${K.arac ? dil : enMetin ? "en" : "tr"}">
+          <h2 class="panel-baslik">${kac(dilde(K).baslik)}</h2>
+          <div class="ak-govde${K.arac ? " ak-arac" : ""}">${K.arac ? "" : enMetin ? K.en.html : K.tr.html}</div>
+        </article>
+      </section>`;
+    if (K.arac) {
+      // araç kendi içeriğini çizer; seçimi (ör. fraksiyon) adresin dördüncü parçasıdır. Aracın hatası yalnız kendi
+      // alanında uyarı olarak görünür; Akademi'nin öteki konuları etkilenmez.
+      const kok = icerik.querySelector(".ak-arac");
+      let secim = null;
+      if (aracHazir(K.arac, A)) {
+        try {
+          secim = window.WW_AKADEMI_ARAC[K.arac].ciz(kok, {
+            dil, parca: parca || null, git: (p) => { location.hash = `#akademi/${g.id}/${k}/${encodeURIComponent(p)}`; },
+          });
+        } catch (e) {
+          secim = null;
+          kok.innerHTML = "";
+        }
+      }
+      if (!kok.firstChild) kok.innerHTML = `<p class="bos">${t("akademi_yok")}</p>`;
+      if (secim) dogru += `/${encodeURIComponent(secim)}`;
+    }
+    if (adresCoz(location.hash) !== adresCoz(dogru)) history.replaceState(null, "", dogru);
+    // telefonda konu listesi yana kayan bir şerit: seçili konu görünür kalsın (sayfa yeniden çizilince şerit başa döner)
+    const serit = icerik.querySelector(".akademi-konular"), secili = serit.querySelector(".secili");
+    if (secili && serit.scrollWidth > serit.clientWidth) {
+      serit.scrollLeft += secili.getBoundingClientRect().left - serit.getBoundingClientRect().left - (serit.clientWidth - secili.offsetWidth) / 2;
+    }
+    // aynı sayfada konu değişince içeriğin başına çık (sayfa değişiminde hashchange zaten en üste çıkarır)
+    if (akademiSonKonu && akademiSonKonu !== k) {
+      const ust = icerik.querySelector(".akademi-duzen").getBoundingClientRect().top + window.scrollY - 150;
+      if (window.scrollY > ust) window.scrollTo(0, Math.max(0, ust));
+    }
+    akademiSonKonu = k;
+    return true;
   }
   if (AKADEMI) document.querySelector('.menu a[data-sayfa="akademi"]').hidden = false;
 
   /* ---------- yönlendirme ---------- */
   function ciz() {
     ipucuGizle();
-    const [sayfa, x, y] = decodeURIComponent(location.hash.slice(1)).split("/");
+    const [sayfa, x, y, z] = adresCoz(location.hash.slice(1)).split("/");
     const sayfalar = {
       ana: sayfaAna, siralama: sayfaSiralama, oyuncular: sayfaOyuncular, oyuncu: () => sayfaOyuncu(x),
       kafa: () => sayfaKafa(x, y), madalyalar: sayfaMadalyalar, arsiv: () => sayfaArsiv(x),
-      ...(AKADEMI ? { akademi: sayfaAkademi } : {}),
+      ...(AKADEMI ? { akademi: () => sayfaAkademi(x, y, z) } : {}),
     };
     let anahtar = sayfa || "ana";
     if (!sayfalar[anahtar]) {
