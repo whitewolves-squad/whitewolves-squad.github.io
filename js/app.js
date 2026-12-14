@@ -1031,14 +1031,16 @@
     ipucuBagla(icerik);
   }
 
-  /* ---------- Akademi (Squad rehberi, taslak) ----------
+  /* ---------- Akademi (Squad rehberi) ----------
      Furkan, 2026-12-07: tam düzenlenince yayınlanacak; 2026-12-11: çerçevesiz, sitenin tasarımıyla (tasarım belgesi:
-     Foro → WhiteWolves Klan Afişi → Akademi Tasarımı). O güne kadar sekme yalnız yerelde (localhost ya da dosyadan
-     açılınca) görünür. İçerik site/akademi/ altında (TASLAK klasörü, yayına gitmez) ve yalnız Akademi açılınca yüklenir:
+     Foro → WhiteWolves Klan Afişi → Akademi Tasarımı); 2026-12-14: "yayınla, zaten revize ederiz", yayında.
+     AKADEMI_YAYINDA false olursa sekme yalnız yerelde (localhost ya da dosyadan açılınca) görünür.
+     İçerik site/akademi/ altında ve yalnız Akademi açılınca yüklenir:
      icerik.js (konular, betikler/akademi_cevir.py üretir), arac-veri.js (rehberin araç verisi, aynı betik) ve araclar.js
      (manga rehberi, alaylar, silahlar, balistik, zırh, hesap araçları). Adres #akademi/<grup>/<konu>[/<parça>]; parça
-     aracın seçimi (ör. manga rehberinde fraksiyon). Yayın günü: AKADEMI_YAYINDA = true ve TASLAK'tan "akademi"yi çıkar. */
-  const AKADEMI_YAYINDA = false;
+     aracın seçimi (ör. manga rehberinde fraksiyon). Geri çekmek için: AKADEMI_YAYINDA = false ve
+     betikler/yayinla.py → TASLAK'a "akademi". */
+  const AKADEMI_YAYINDA = true;
   const AKADEMI = AKADEMI_YAYINDA || ["localhost", "127.0.0.1", ""].includes(location.hostname);
   let akademiDurum = "yok"; // yok | yukleniyor | hazir | hata
   let akademiSonKonu = null;
