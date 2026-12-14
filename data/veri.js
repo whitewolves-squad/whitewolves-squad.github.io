@@ -297,7 +297,7 @@ window.WW_VERI = {
    "id": "kreuzz",
    "ad": "KREUZZ",
    "harp": "6493",
-   "anatolian": null
+   "anatolian": "0002b1d5b1a04947a0f715b2a635b2ac"
   },
   {
    "id": "foro",
@@ -1248,6 +1248,25 @@ window.WW_VERI = {
      "tk": 3,
      "bicak": null,
      "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -2034,6 +2053,25 @@ window.WW_VERI = {
      "tk": 3,
      "bicak": null,
      "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -2818,6 +2856,25 @@ window.WW_VERI = {
      "dakika": 2685,
      "yaralama": 230,
      "tk": 3,
+     "bicak": null,
+     "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
      "bicak": null,
      "canlandirilma": null
     }
@@ -3619,6 +3676,25 @@ window.WW_VERI = {
      "dakika": 4145,
      "yaralama": 329,
      "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
      "bicak": null,
      "canlandirilma": null
     }
@@ -4429,6 +4505,25 @@ window.WW_VERI = {
      "tk": 11,
      "bicak": null,
      "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -5235,6 +5330,25 @@ window.WW_VERI = {
      "dakika": 4145,
      "yaralama": 329,
      "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
      "bicak": null,
      "canlandirilma": null
     }
@@ -6045,6 +6159,25 @@ window.WW_VERI = {
      "tk": 11,
      "bicak": null,
      "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -6851,6 +6984,25 @@ window.WW_VERI = {
      "dakika": 4145,
      "yaralama": 329,
      "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
      "bicak": null,
      "canlandirilma": null
     }
@@ -7661,6 +7813,25 @@ window.WW_VERI = {
      "tk": 11,
      "bicak": null,
      "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 0,
+     "galibiyet": 0,
+     "kill": 0,
+     "olum": 0,
+     "kill_p": 0,
+     "kill_m": 0,
+     "olum_p": 0,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 0,
+     "sl_mac": 0,
+     "dakika": 0,
+     "yaralama": 0,
+     "tk": 0,
+     "bicak": null,
+     "canlandirilma": null
     }
    }
   },
@@ -8467,6 +8638,25 @@ window.WW_VERI = {
      "dakika": 4145,
      "yaralama": 329,
      "tk": 11,
+     "bicak": null,
+     "canlandirilma": null
+    },
+    "kreuzz": {
+     "mac": 2,
+     "galibiyet": 2,
+     "kill": 25,
+     "olum": 1,
+     "kill_p": 6,
+     "kill_m": 19,
+     "olum_p": 1,
+     "olum_m": 0,
+     "revive": 0,
+     "arac": 0,
+     "sl": 1,
+     "sl_mac": 1,
+     "dakika": 44,
+     "yaralama": 38,
+     "tk": 0,
      "bicak": null,
      "canlandirilma": null
     }
@@ -22279,6 +22469,30 @@ window.WW_VERI = {
      "k": 0,
      "o": 3,
      "rol": "Rifleman"
+    }
+   ],
+   "kreuzz": [
+    {
+     "t": "2026-12-14",
+     "s": "13:13",
+     "h": "Mutaha",
+     "m": "RAAS",
+     "taraf": null,
+     "r": "G",
+     "k": 21,
+     "o": 0,
+     "rol": "SLPilot"
+    },
+    {
+     "t": "2026-12-14",
+     "s": "12:35",
+     "h": "Skorpo",
+     "m": "RAAS",
+     "taraf": null,
+     "r": "G",
+     "k": 4,
+     "o": 1,
+     "rol": "Marksman"
     }
    ]
   }
