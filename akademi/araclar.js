@@ -449,7 +449,7 @@
         // açılır liste bir kez çizilir; araç değişince yalnız kart yenilenir (klavyede odak listede kalır)
         govde.innerHTML = `<label class="ak-secim"><span class="ak-secici-etiket">${kac(L.arac_sec)}</span><select class="ak-zirh-secim">${A.map((x, i) =>
           `<option value="${i}"${i === zirhDurum.detay ? " selected" : ""}>${kac(x.n)}</option>`).join("")}</select></label><div class="ak-zirh-detay"></div>`
-          + `<details class="ak-detay" lang="tr"><summary>${kac(L.hasar_not_baslik)}</summary><div class="ak-detay-ic">${ZIRH_NOT_TR}</div></details>`
+          + `<details class="ak-detay" lang="tr" open><summary>${kac(L.hasar_not_baslik)}</summary><div class="ak-detay-ic">${ZIRH_NOT_TR}</div></details>`
           + `<p class="ak-dipnot" lang="tr">${kac(ZIRH_ALT_NOT_TR)}</p>`;
         const kart = () => {
           const v = A[zirhDurum.detay];
@@ -607,5 +607,7 @@
 
   window.WW_AKADEMI_ARAC = { manga, alaylar, silahlar, balistik, zirh, hesap,
     // denetim için: rehberdeki hesap işlevlerinin karşılıkları (aynı sonucu vermeleri gerekir)
-    _hesap: { cDmg, cSolveDist, penAt, hitsFor, C, rozetCevir, ALAN_TR } };
+    _hesap: { cDmg, cSolveDist, penAt, hitsFor, C, rozetCevir, ALAN_TR },
+    // Akademi'nin yan başlıkları (akademi/ekler.js) alayları ve silahları yazarken aynı yazıları kullanır
+    _kitap: { yz, TUR_ACIKLAMA } };
 })();

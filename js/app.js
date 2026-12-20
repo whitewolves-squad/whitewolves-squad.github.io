@@ -1037,11 +1037,14 @@
      AKADEMI_YAYINDA false olursa sekme yalnız yerelde (localhost ya da dosyadan açılınca) görünür.
      İçerik site/akademi/ altında ve yalnız Akademi açılınca yüklenir:
      icerik.js (konular, betikler/akademi_cevir.py üretir), arac-veri.js (rehberin araç verisi, aynı betik) ve araclar.js
-     (manga rehberi, alaylar, silahlar, balistik, zırh, hesap araçları). Adres #akademi/<grup>/<konu>[/<parça>]; parça
-     aracın seçimi (ör. manga rehberinde fraksiyon). Geri çekmek için: AKADEMI_YAYINDA = false ve
+     (manga rehberi, alaylar, silahlar, balistik, zırh, hesap araçları). Akademi'nin içi sayfaları çevrilen bir kitap
+     (kitap.js); Fraksiyonlar ve Cephanelik kitabın yanında ayrı başlık (ekler.js). Adres #akademi/<grup>/<konu>[/<parça>];
+     parça seçimdir (ör. manga rehberinde fraksiyon). Geri çekmek için: AKADEMI_YAYINDA = false ve
      betikler/yayinla.py → TASLAK'a "akademi". */
   const AKADEMI_YAYINDA = true;
   const AKADEMI = AKADEMI_YAYINDA || ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  // kitabın dışındaki bölümler: Akademi'nin yan başlıkları (akademi/ekler.js; Furkan, 2026-12-20)
+  const AKADEMI_YAN = ["fraksiyonlar", "cephanelik"];
   let akademiDurum = "yok"; // yok | yukleniyor | hazir | hata
   let akademiSonKonu = null;
   // bozuk yüzde kodlamalı adres (ör. "#akademi/%E0") URIError fırlatmasın: çözülemeyen adres olduğu gibi kullanılır
@@ -1061,7 +1064,12 @@
       s.onerror = () => bitti(false);
       document.head.appendChild(s);
     });
-    Promise.all(["icerik.js", "arac-veri.js", "araclar.js"].map(yukle)).then(() => {
+    // Akademi kitabı: kitabın stili ve kapak yazısı (Yellowtail) yalnız Akademi açılınca yüklenir.
+    const stil = (href) => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = href; document.head.appendChild(l); };
+    stil("https://fonts.googleapis.com/css2?family=Yellowtail&display=swap");
+    stil(`akademi/kitap.css?v=${v}`);
+    stil(`akademi/ekler.css?v=${v}`);
+    Promise.all(["icerik.js", "arac-veri.js", "araclar.js", "vendor/page-flip.browser.js", "kitap.js", "ekler.js"].map(yukle)).then(() => {
       akademiDurum = akademiGecerli(window.WW_AKADEMI) ? "hazir" : "hata";
       if (aktifSayfa() === "akademi") ciz();
     });
@@ -1077,7 +1085,7 @@
     && typeof window.WW_AKADEMI_ARAC[ad].ciz === "function"
     && (ad === "manga" ? Array.isArray(A.manga) && A.manga.length > 0 : !!window.WW_AKADEMI_VERI);
   function sayfaAkademi(grupId, konuId, parca) {
-    const baslik = `<h1 class="bolum-baslik">${t("m_akademi")}</h1>`;
+    let baslik = `<h1 class="bolum-baslik">${t("m_akademi")}</h1>`;
     const bos = () => { icerik.innerHTML = `<section class="bolum">${baslik}<p class="bos panel">${t("akademi_yok")}</p></section>`; };
     if (akademiDurum === "yok" || akademiDurum === "yukleniyor") {
       akademiYukle();
@@ -1087,6 +1095,25 @@
     if (akademiDurum !== "hazir") { bos(); return; }
     // çizim hatası yalnız bu açılışı etkiler; durum "hazir" kalır, başka konu açılabilir
     try {
+      if (window.WW_AKADEMI_KITAP && window.St) {
+        // Fraksiyonlar ve Cephanelik kitabın yanında ayrı başlıktır (Furkan, 2026-12-20; akademi/ekler.js). Akademi
+        // başlığının yanında üç yan başlık durur: Kitap, Fraksiyonlar, Cephanelik.
+        const EK = window.WW_AKADEMI_EK;
+        const yan = AKADEMI_YAN.includes(grupId);
+        if (EK) baslik = EK.ust(dil, yan ? grupId : "", t("m_akademi"));
+        if (yan) {
+          window.WW_AKADEMI_KITAP.kapat();
+          // yan başlık dosyası yüklenemediyse bu bölüm eski Akademi düzeniyle açılır: içerik kitabın kapağına düşmez
+          if (!EK) { if (!akademiCiz(baslik, grupId, konuId, parca)) bos(); return; }
+          if (!EK.ciz(icerik, { baslik, dil, grupId, konuId, parca, bosYazi: t("akademi_yok") })) bos();
+          return;
+        }
+        window.WW_AKADEMI_KITAP.ciz(icerik, { baslik, dil, grupId, konuId, parca })
+          .then((tamam) => { if (!tamam) bos(); }, () => bos());
+        return;
+      }
+      // kitap kurulamadıysa (sayfa çevirme dosyası yüklenmedi) eski Akademi gösterilir; kitabın stili ona karışmasın
+      document.querySelectorAll('link[href*="akademi/kitap.css"]').forEach((l) => l.remove());
       if (!akademiCiz(baslik, grupId, konuId, parca)) bos();
     } catch (e) {
       bos();
@@ -1156,6 +1183,7 @@
   /* ---------- yönlendirme ---------- */
   function ciz() {
     ipucuGizle();
+    if (window.WW_AKADEMI_KITAP && aktifSayfa() !== "akademi") window.WW_AKADEMI_KITAP.kapat();
     const [sayfa, x, y, z] = adresCoz(location.hash.slice(1)).split("/");
     const sayfalar = {
       ana: sayfaAna, siralama: sayfaSiralama, oyuncular: sayfaOyuncular, oyuncu: () => sayfaOyuncu(x),
