@@ -32,6 +32,27 @@
     ? `<img class="ak-bayrak${ek}" src="img/bayrak/${BAYRAK[id]}" alt="">`
     : `<span class="ak-bayrak ak-bayrak-yok${ek}" lang="en">${kac(kod)}</span>`);
   const coz = (s) => { try { return decodeURIComponent(s); } catch (e) { return s; } };
+  // verideki İngilizce açıklamaların Türkçesi (araclar.js; Furkan, 2026-12-20: "çoğu yer İngilizce … hepsine bak")
+  const CV = () => (window.WW_AKADEMI_ARAC && window.WW_AKADEMI_ARAC._kitap && window.WW_AKADEMI_ARAC._kitap.ceviri) || {};
+  const sure = (dil, s) => (CV().sureTr ? CV().sureTr(dil, s) : s);
+  /* Kit değerleri (manga rehberi araclar.js yüklenemese de açılır, bu yüzden burada): Türkçede birimler ("(6 mags)" → "(6 şarjör)",
+     sayıdan sonra tekil) ve açıklayıcı sözcükler ("underbarrel", "(Optic)"); İngilizcede "veya" → "or" ve tekil/çoğul uyumu
+     ("(6 round)" → "(6 rounds)"). araclar.js'teki kopyası (eski görünüm) aynı sonucu vermeli; ek_denetle.py denetler. */
+  // Türkçe sözcükler lang="tr" taşır: kit değeri İngilizce teçhizat adlarıyla lang="en" kutuda durur, ekran okuyucu doğru okusun
+  const KIT_BIRIM_TR = [[/\bveya\b/g, '<span lang="tr">veya</span>'], [/\b(\d+) mags\b/g, '<span lang="tr">$1 şarjör</span>'],
+    [/\b(\d+) rounds?\b/g, '<span lang="tr">$1 mermi</span>'], [/\b(\d+) rockets?\b/g, '<span lang="tr">$1 roket</span>'],
+    [/\b(\d+) mines\b/g, '<span lang="tr">$1 mayın</span>'], [/\b(\d+) block\b/g, '<span lang="tr">$1 blok</span>'],
+    [/\s*\bunderbarrel\b/g, ' <span lang="tr">(namlu altı)</span>'], [/\(Optic\)/g, '<span lang="tr">(optikli)</span>']];
+  const kitDeger = (dil, v) => {
+    const d = String(v).replace(/ · veya /g, " veya ");
+    if (dil !== "en") return KIT_BIRIM_TR.reduce((s, [a, b]) => s.replace(a, b), d);
+    return d.replace(/\bveya\b/g, "or").replace(/\b1 (round|mag|rocket|mine|block|grenade)s\b/g, "1 $1")
+      .replace(/\b(\d+) (round|mag|rocket|mine|block|grenade)\b(?!s)/g, (m, n, b) => (n === "1" ? m : `${n} ${b}s`));
+  };
+  // alay adları oyundaki gibi kalır; "(Team 2)" açıklamadır (araclar.js'te tanımlı; o dosya yoksa alaylar sayfası zaten açılmaz)
+  const alayAdi = (dil, s) => (CV().alayAdi ? CV().alayAdi(dil, s) : s);
+  // alay adı lang="en" başlıkta; Türkçe eki "(2. takım)" lang="tr" taşır
+  const alayAdiHtml = (dil, s) => kac(alayAdi(dil, s)).replace(/\((\d+)\. takım\)/g, '<span lang="tr">($1. takım)</span>');
 
   /* ---------- Akademi başlığı ve yan başlıklar (kitapta da aynı) ---------- */
   function ust(dil, secili, baslik) {
@@ -61,7 +82,7 @@
   function kitKarti(y, dil) {
     const H = (window.WW_AKADEMI_ARAC && window.WW_AKADEMI_ARAC._hesap) || {};
     const alanAd = (a) => (dil === "en" || !H.ALAN_TR ? a : H.ALAN_TR[a] || a);
-    const deger = (v) => { const d = v.replace(/ · veya /g, " veya "); return dil === "en" ? d.replace(/\bveya\b/g, "or") : d; };
+    const deger = (v) => kitDeger(dil, v);
     // rozetteki İngilizce kit adı (Rifleman) Türkçe sayfada büyük harfe "RİFLEMAN" diye çevrilmesin
     let rozet = kac(H.rozetCevir ? H.rozetCevir(dil, y.rozet) : y.rozet);
     if (dil !== "en") rozet = rozet.replace(/\bRifleman\b/g, '<span lang="en">Rifleman</span>');
@@ -86,22 +107,25 @@
   }
 
   /* ---------- alaylar: komutan yetenekleri, bütün alaylar, araçları ve avantajları ---------- */
-  function alaylarHtml(fid, Lt, L) {
+  function alaylarHtml(fid, Lt, L, dil) {
     const D = window.WW_AKADEMI_VERI, d = D.REGS_DATA[fid], x = D.REG_X[fid], KOL = D.REG_COLS;
     const kod = fid.toUpperCase();
     let h = x
-      ? `<section class="ak-komutan-kutu"><h3 class="ak-ek-etiket">${kac(Lt.komutan)}</h3><ul class="ak-komutan">${x.cmd.map((a) =>
-        `<li><span lang="en">${kac(a[0])}</span>${a[1] ? `<span class="ak-pul" lang="en">${kac(a[1])}</span>` : ""}</li>`).join("")}</ul></section>`
+      ? `<section class="ak-komutan-kutu"><h3 class="ak-ek-etiket">${kac(Lt.komutan)}</h3><ul class="ak-komutan">${x.cmd.map((a) => {
+        // yetenek adları oyundaki adıyla kalır; iki açıklama satırı Türkçede çevrilir
+        const tr = dil !== "en" && (CV().KOMUTAN_TR || {})[a[0]];
+        return `<li><span${tr ? "" : ' lang="en"'}>${kac(tr || a[0])}</span>${a[1] ? `<span class="ak-pul">${kac(sure(dil, a[1]))}</span>` : ""}</li>`;
+      }).join("")}</ul></section>`
       : `<p class="ak-ek-dipnot">${kac(Lt.komutan_bos)}: —</p>`;
     if (!d || !d.regs || !d.regs.length) return `${h}<p class="ak-ek-dipnot">${kac(Lt.alay_yok(kod))}</p>`;
     // alaylar arasında hızlı geçiş: hepsi aşağıda açık durur, düğme yalnız oraya götürür
     if (d.regs.length > 1) {
       h += `<nav class="ak-alay-git ak-yana-kayar" aria-label="${kac(L.alaylar)}">${d.regs.map((r) =>
-        `<button type="button" data-hedef="${kac(r.id)}" lang="en">${kac(r.name)}</button>`).join("")}</nav>`;
+        `<button type="button" data-hedef="${kac(r.id)}" lang="en">${alayAdiHtml(dil, r.name)}</button>`).join("")}</nav>`;
     }
     const satir = (v) => `<li><span class="ak-alay-adet">${kac(v.c)}×</span><span class="ak-alay-arac" lang="en">${kac(v.n)}</span>`
-      + `${v.tk !== "" ? `<span class="ak-pul">${kac(Lt.ticket(v.tk))}</span>` : ""}${v.rs !== "" ? `<span class="ak-pul" lang="en">${kac(v.rs)}</span>` : ""}`
-      + `${v.dl !== "" ? `<span class="ak-pul ak-pul-uyari">${kac(Lt.gecikme(v.dl))}</span>` : ""}</li>`;
+      + `${v.tk !== "" ? `<span class="ak-pul">${kac(Lt.ticket(v.tk))}</span>` : ""}${v.rs !== "" ? `<span class="ak-pul">${kac(sure(dil, v.rs))}</span>` : ""}`
+      + `${v.dl !== "" ? `<span class="ak-pul ak-pul-uyari">${kac(Lt.gecikme(sure(dil, v.dl)))}</span>` : ""}</li>`;
     h += d.regs.map((r) => {
       const kolonlar = KOL.map((kol, i) => {
         const vs = r.vehicles.filter((v) => kol.cats.includes(v.cat));
@@ -110,40 +134,32 @@
       }).join("");
       const pk = x && x.perks[r.id];
       const avantaj = pk && pk.length
-        ? `<div class="ak-alay-kolon ak-alay-avantajlar"><h4 class="ak-ek-etiket">${kac(Lt.perk)}</h4><ul class="ak-avantaj">${pk.map((t) => `<li lang="en">${kac(t)}</li>`).join("")}</ul></div>`
+        ? `<div class="ak-alay-kolon ak-alay-avantajlar"><h4 class="ak-ek-etiket">${kac(Lt.perk)}</h4><ul class="ak-avantaj">${pk.map((t) => {
+          const tr = dil !== "en" && (CV().AVANTAJ_TR || {})[t];
+          return `<li${tr ? "" : ' lang="en"'}>${kac(tr || t)}</li>`;
+        }).join("")}</ul></div>`
         : "";
       // başlık odaklanabilir: alay düğmesi klavyeyle basılınca odak buraya gelir
-      return `<section class="ak-alay" data-id="${kac(r.id)}"><h3 class="ak-alay-ad" lang="en" tabindex="-1">${kac(r.name)}</h3>`
+      return `<section class="ak-alay" data-id="${kac(r.id)}"><h3 class="ak-alay-ad" lang="en" tabindex="-1">${alayAdiHtml(dil, r.name)}</h3>`
         + `${r.desc ? `<p class="ak-alay-acik">${kac(r.desc)}</p>` : ""}<div class="ak-alay-kolonlar">${kolonlar}${avantaj}</div></section>`;
     }).join("");
     return h;
   }
 
   /* ---------- silahlar: her silahın bütün değerleri açıkta ---------- */
-  function silahKarti(w, Lt) {
+  // silah sınıfının Türkçe adı (kısaltmalar kalır); adreste ve süzgeçte İngilizce kimlik kullanılır
+  const katAdi = (dil, k) => (dil !== "en" && (CV().KATEGORI_TR || {})[k]) || k;
+  function silahKarti(w, Lt, dil) {
     const D = window.WW_AKADEMI_VERI, s = D.WEAPON_STATS[w.n], h = D.HANDLING[w.n];
-    // rehberdeki row(l, v) gibi: değer boş değilse (0 dahil) hücre olur
-    const hucre = (l, v) => (v != null && v !== "" ? `<div class="ak-sk-hucre"><span>${kac(l)}</span><b>${v}</b></div>` : "");
-    const ham = (v) => (v != null && v !== "" ? kac(v) : null);
-    let deg = "";
-    if (s && s.k === "inf") {
-      deg = hucre(Lt.atis_hizi, s.rpm ? `${kac(s.rpm)} <small>RPM</small>` : null) + hucre(Lt.temel_hasar, s.dmg ? `${kac(s.dmg)} <small>${Lt.gogus}</small>` : null)
-        + hucre(Lt.en_dusuk, ham(s.mindmg)) + hucre(Lt.kafa, ham(s.head)) + hucre(Lt.namlu_hizi, ham(s.mv)) + hucre("MOA", ham(s.moa))
-        // rehberde "345M------------>500M" gibi çizgiyle yazılı; sayfada ok olarak (sayılar aynı)
-        + hucre(Lt.hasar_dusus, s.fall ? kac(String(s.fall).replace(/-+>?/g, " → ").replace(/\s+/g, " ").trim()) : null) + hucre(Lt.sarjor, ham(s.mag))
-        + hucre(Lt.doldurma, kac((s.rl_p || "") + (s.rl_e ? ` / ${s.rl_e} ${Lt.bos}` : "")));
-    } else if (s && s.k === "av") {
-      deg = hucre(Lt.zirh_delme, s.pen ? `${kac(s.pen)} <small>mm</small>` : null) + hucre(Lt.dogrudan, ham(s.dmg)) + hucre(Lt.sicrama, ham(s.splash))
-        + hucre(Lt.yaricap, s.radius ? kac(String(s.radius).replace(/-+>?/g, "→")) : null) + hucre(Lt.dusus, ham(s.fall)) + hucre(Lt.hiz, ham(s.vel));
-    }
-    const kul = h && (h.ads != null || h.rx != null)
-      ? hucre(Lt.nisan, h.ads != null ? `${kac(h.ads)} <small>s</small>` : null) + hucre(Lt.dikey, h.ry != null ? kac(h.ry) : null) + hucre(Lt.yatay, h.rx != null ? kac(h.rx) : null)
-      : "";
+    // değerler ve biçimleri araclar.js'te (silahSatirlari: Türkçede ondalık virgül, "sn", "atım/dk"; bozuk veri "—")
+    const hucre = ([l, v]) => `<div class="ak-sk-hucre"><span>${kac(l)}</span><b>${v}</b></div>`;
+    const ss = CV().silahSatirlari(dil, s, h);
+    const deg = ss.deg.map(hucre).join(""), kul = ss.kul.map(hucre).join("");
     const govde = deg || kul
       ? `${deg ? `<div class="ak-sk-degerler">${deg}</div>` : ""}${kul ? `<div class="ak-sk-kul"><span class="ak-sk-kul-et">${kac(Lt.kullanim)}</span><div class="ak-sk-degerler">${kul}</div></div>` : ""}`
       : `<p class="ak-sk-yok">${kac(Lt.not_yok)}</p>`;
     return `<article class="ak-silah-kart" data-n="${kac(w.n)}"><header class="ak-sk-bas"><h3 class="ak-sk-ad" lang="en">${kac(w.n)}</h3>`
-      + `<span class="ak-sk-tur" lang="en">${kac(w.t)}</span><span class="ak-sk-kalibre" lang="en">${kac(w.c)}</span>`
+      + `<span class="ak-sk-tur"${katAdi(dil, w.t) === w.t ? ' lang="en"' : ""}>${kac(katAdi(dil, w.t))}</span><span class="ak-sk-kalibre"${CV().kalibre(dil, w.c) === w.c ? ' lang="en"' : ""}>${kac(CV().kalibre(dil, w.c))}</span>`
       + `<span class="ak-sk-fak" lang="en">${w.f.map((f) => `<span class="ak-pul">${kac(f)}</span>`).join("")}</span></header>${govde}</article>`;
   }
   // etiket sıranın üstünde, düğmeler altında (telefonda düğme sırası yana kayar, etiket yerinde kalır)
@@ -152,14 +168,14 @@
       `<button type="button" data-d="${kac(d)}"${en ? ' lang="en"' : ""} aria-pressed="${d === secili}">${on || ""}${kac(yazi)}</button>`).join("")}</div></div>`;
   function silahlarHtml(Lt, L, dil) {
     const D = window.WW_AKADEMI_VERI;
-    const katlar = D.CATEGORIES.map((c) => [c, c === "all" ? Lt.tumu : c, "", c !== "all"]);
+    const katlar = D.CATEGORIES.map((c) => [c, c === "all" ? Lt.tumu : katAdi(dil, c), "", c !== "all" && katAdi(dil, c) === c]);
     const faklar = D.FACTIONS.map((f) => [f, f === "all" ? Lt.tumu : f, f === "all" ? "" : bayrakHtml(f.toLowerCase(), f, " ak-bayrak-mini"), f !== "all"]);
     return `<div class="ak-silah-suzgec ak-arac">${secici("ak-silah-kat", Lt.kategori, katlar, durum.kat)}${secici("ak-silah-fak", Lt.fraksiyon, faklar, durum.fak)}`
       + `<div class="ak-silah-ara-satir"><input type="search" class="ak-silah-ara" placeholder="${kac(L.ara)}" aria-label="${kac(L.ara_etiket)}" autocomplete="off" spellcheck="false" value="${kac(durum.q)}">`
       + `<span class="ak-silah-say" aria-live="polite"></span></div>`
       + `<p class="ak-silah-not">${kac(Lt.not_kullanim)} ${kac(Lt.not_av)}</p></div>`
       + `<p class="ak-silah-tur" hidden></p>`
-      + `<div class="ak-silah-izgara">${D.WEAPONS.map((w) => silahKarti(w, Lt)).join("")}</div>`
+      + `<div class="ak-silah-izgara">${D.WEAPONS.map((w) => silahKarti(w, Lt, dil)).join("")}</div>`
       + `<p class="ak-silah-bos ak-ek-dipnot" hidden>${kac(Lt.silah_yok)}</p>`;
   }
   // Arama: büyük-küçük harf, Türkçe İ/ı ve aksan duyarsız; × yerine x, ondalıkta virgül yazılabilir ("7.62x39", "5,56");
@@ -190,7 +206,7 @@
       bos.hidden = n > 0;
       const acik = durum.kat !== "all" && T[durum.kat];
       tur.hidden = !acik;
-      tur.innerHTML = acik ? `<b lang="en">${kac(durum.kat)}</b> ${kac(T[durum.kat])}` : "";
+      tur.innerHTML = acik ? `<b${katAdi(dil, durum.kat) === durum.kat ? ' lang="en"' : ""}>${kac(katAdi(dil, durum.kat))}</b> ${kac(T[durum.kat])}` : "";
       kok.querySelectorAll(".ak-silah-kat button[data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === durum.kat)));
       kok.querySelectorAll(".ak-silah-fak button[data-d]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.d === durum.fak)));
       // Silahlar sekmesi seçili kategoriye götürür (sekmeden dönünce süzgeçlerin üçü birden yerinde)
@@ -291,7 +307,7 @@
           : `<span lang="en">${kac(f.etiket)}</span>`;
       }
       h += `<header class="ak-fk-bas">${bayrakHtml(f.id, f.dugme, " ak-bayrak-buyuk")}<div><h2 class="ak-fk-ad" lang="en">${kac(f.ad)}</h2><div class="ak-fk-etiket">${etiket}</div></div></header>`;
-      h += !hazir ? bosHtml : konu === "manga" ? mangaHtml(f, dil, L) : alaylarHtml(f.id, Lt, L);
+      h += !hazir ? bosHtml : konu === "manga" ? mangaHtml(f, dil, L) : alaylarHtml(f.id, Lt, L, dil);
     } else if (konu === "tier") {
       const K = A.konular.tier, en = dil === "en" && K.en.html;
       h += `<article class="ak-ek-metin"><div class="ak-sg" lang="${en ? "en" : "tr"}"><div class="ak-konu-bas"><h2 class="ak-konu-ad" lang="${dil}">${kac(dilde(K).baslik)}</h2></div>${en ? K.en.html : K.tr.html}</div></article>`;
@@ -337,5 +353,5 @@
     return true;
   }
 
-  window.WW_AKADEMI_EK = { bolumler: Object.keys(BOLUM), ciz, ust };
+  window.WW_AKADEMI_EK = { bolumler: Object.keys(BOLUM), ciz, ust, _bicim: { kitDeger } };
 })();
