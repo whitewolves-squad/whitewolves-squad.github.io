@@ -47,7 +47,6 @@ window.WW_METIN = {
     min_sart_mac: "en az {n} maç", min_sart_kill_m: "en az {n} mekanize öldürme", min_sart_slo_payda: "en az {n} maç", min_sart_tk: "en az {n} TK", esik_tk_mac: "maç başına {n} TK ve üzeri",
     d_kaynak: "Kaynaklara göre", d_son: "Son maçları", d_profil: "{k} profili ↗", d_daha: "Daha fazla göster ({n})", d_bosluk: "Bu aralıkta kaydedilmemiş maçlar olabilir",
     yok: "Bu kurt iki sunucunun istatistiklerinde de bulunamadı. Oyun içi adı ya da EOS kimliği eklenince verisi buraya gelir.",
-    yok_bekliyor: "İstatistikleri {c} ölçümünden sonra burada görünür.",
     // kartlar
     kart_indir: "MVP kartını indir", kart_hazirlaniyor: "Hazırlanıyor…", kart_hata: "Kart hazırlanamadı",
     // kafa kafaya
@@ -120,7 +119,6 @@ window.WW_METIN = {
     min_sart_mac: "min. {n} matches", min_sart_kill_m: "min. {n} vehicle kills", min_sart_slo_payda: "min. {n} matches", min_sart_tk: "min. {n} teamkills", esik_tk_mac: "{n} TK or more per match",
     d_kaynak: "By source", d_son: "Latest matches", d_profil: "{k} profile ↗", d_daha: "Show more ({n})", d_bosluk: "Some matches in this gap may not have been recorded",
     yok: "This wolf was not found in either server's stats. Data appears here once the in-game name or EOS ID is added.",
-    yok_bekliyor: "Stats appear here after the {c} snapshot.",
     kart_indir: "Download MVP card", kart_hazirlaniyor: "Preparing…", kart_hata: "Could not create the card",
     kk_mvp: "MVP score", kk_mac: "Matches", kk_saat: "Hours", kk_kill: "Kills / match", kk_kd: "K/D",
     kk_kill_m: "Veh. kills / match", kk_kd_m: "Vehicle K/D", kk_sl_orani: "SL rate %", kk_revive: "Revives / match", kk_galibiyet: "Win %",

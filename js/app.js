@@ -880,7 +880,7 @@
             ${kutu(t("s_alinan"), isaretli(o, ["canlandirilma"], say(o.canlandirilma)), mbH("canlandirilma"))}
           </div>
           <p class="kapsam" style="margin:0">${t("d_not", { k: KAYNAKLAR.filter((k) => parca[k].aktif).map((k) => kac(kaynakAdi(k))).join(" + "), t: tarihYaz(SON.tarih) })}</p>`
-          : `<div class="panel"><p class="bos">${oy.siralama_bas ? t("yok_bekliyor", { c: tarihYaz(oy.siralama_bas) }) : t("yok")}</p></div>`}
+          : `<div class="panel"><p class="bos">${t("yok")}</p></div>`}
         </div>
       </section>
       <section class="bolum panel odul-panel"><div class="odul-sol"><h3 class="panel-baslik">${t("d_madalya")}</h3>${KAZANILAN.has(id)
