@@ -227,6 +227,7 @@ window.WW_VERI = {
   "berkj": "6d92cc4ff5",
   "bolt": "2523424465",
   "canox": "dbbd8a1532",
+  "destr": "68bfa364db",
   "diarrhea-cat": "dfbea954e7",
   "drementer": "aa30faa444",
   "erenkrkc": "1d3494a171",
@@ -424,6 +425,13 @@ window.WW_VERI = {
    "ad": "NESQUIK",
    "harp": "4426",
    "anatolian": "000299604bae4fe6995a8b17b25deddd"
+  },
+  {
+   "id": "destr",
+   "ad": "DESTR",
+   "harp": "12014",
+   "anatolian": null,
+   "siralama_bas": "2027-01-01"
   },
   {
    "id": "laithai",
