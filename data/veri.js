@@ -4186,7 +4186,7 @@ window.WW_VERI = {
      "sl_mac": 119,
      "dakika": 7596,
      "yaralama": 1561,
-     "tk": 29,
+     "tk": 32,
      "bicak": null,
      "canlandirilma": null
     },
@@ -5013,7 +5013,7 @@ window.WW_VERI = {
      "sl_mac": 121,
      "dakika": 7784,
      "yaralama": 1601,
-     "tk": 29,
+     "tk": 32,
      "bicak": null,
      "canlandirilma": null
     },
@@ -5840,7 +5840,7 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 7846,
      "yaralama": 1610,
-     "tk": 29,
+     "tk": 32,
      "bicak": null,
      "canlandirilma": null
     },
@@ -6667,7 +6667,7 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 7846,
      "yaralama": 1610,
-     "tk": 29,
+     "tk": 32,
      "bicak": null,
      "canlandirilma": null
     },
@@ -7494,7 +7494,7 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 7990,
      "yaralama": 1645,
-     "tk": 30,
+     "tk": 33,
      "bicak": null,
      "canlandirilma": null
     },
@@ -8321,7 +8321,7 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 7990,
      "yaralama": 1645,
-     "tk": 30,
+     "tk": 33,
      "bicak": null,
      "canlandirilma": null
     },
@@ -9148,7 +9148,7 @@ window.WW_VERI = {
      "sl_mac": 122,
      "dakika": 7990,
      "yaralama": 1645,
-     "tk": 30,
+     "tk": 33,
      "bicak": null,
      "canlandirilma": null
     },
@@ -9995,7 +9995,7 @@ window.WW_VERI = {
      "sl_mac": 124,
      "dakika": 8068,
      "yaralama": 1653,
-     "tk": 31,
+     "tk": 34,
      "bicak": null,
      "canlandirilma": null
     },
